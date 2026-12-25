@@ -6,7 +6,21 @@
   <title>Kijklijst</title>
 </head>
 <body>
-  <h1>Kijklijst test2</h1>
-  <script type="module" src="firebase-config.js"></script>
+  <div id="login-scherm" hidden>
+    <h1>Kijklijst</h1>
+    <form id="login-form">
+      <input id="email" type="email" placeholder="E-mail" required>
+      <input id="wachtwoord" type="password" placeholder="Wachtwoord" required>
+      <button type="submit">Inloggen</button>
+    </form>
+    <p id="foutmelding"></p>
+  </div>
+
+  <div id="app-scherm" hidden>
+    <h1>Mijn kijklijst</h1>
+    <button id="uitloggen">Uitloggen</button>
+  </div>
+
+  <script type="module" src="auth.js"></script>
 </body>
 </html> 
