@@ -37,4 +37,4 @@ async function isToegelaten(req) {
       console.error(fout);
       res.status(502).json({ fout: "Eulerpool niet bereikbaar" });
     }
-  };
+  }; 
