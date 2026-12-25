@@ -27,7 +27,7 @@ async function isToegelaten(req) {
     if (!isin) return res.status(400).json({ fout: "Geef een ISIN mee" });
   
     try {
-      const url = "https://api.eulerpool.com/api/1/equity/estimates/" + encodeURIComponent(isin);
+        const url = "https://api.eulerpool.com/api/1/equity/incomestatement/" + encodeURIComponent(isin);
       const antwoord = await fetch(url, {
         headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
       });
