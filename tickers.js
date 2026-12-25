@@ -109,6 +109,17 @@ onAuthStateChanged(auth, (gebruiker) => {
           alert("Verwijderen mislukt.");
         }
       });
+      const dataKnop = document.createElement("button");
+      dataKnop.type = "button";
+      dataKnop.textContent = "Gegevens";
+      dataKnop.addEventListener("click", async () => {
+        const token = await auth.currentUser.getIdToken();
+        const antwoord = await fetch("/api/gegevens?isin=" + document_.id, {
+          headers: { Authorization: "Bearer " + token },
+        });
+        console.log(aandeel.ticker, antwoord.status, await antwoord.text());
+      });
+      regel.append(" ", dataKnop);
       regel.append(" ", wisKnop); // knop achter de tekst zetten
       lijstElement.appendChild(regel);
     });
