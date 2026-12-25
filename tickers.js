@@ -1,6 +1,6 @@
 import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, collection, query, orderBy, onSnapshot }
+import { getFirestore, doc, setDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const auth = getAuth(app);
@@ -96,6 +96,20 @@ onAuthStateChanged(auth, (gebruiker) => {
       const aandeel = document_.data();
       const regel = document.createElement("li");
       regel.textContent = aandeel.ticker + " - " + aandeel.naam;
+      const wisKnop = document.createElement("button");
+      wisKnop.type = "button";
+      wisKnop.textContent = "Verwijderen";
+      wisKnop.addEventListener("click", async () => {
+        // confirm toont een venster met OK en Annuleren
+        if (!confirm(aandeel.naam + " verwijderen?")) return;
+        try {
+          await deleteDoc(document_.ref); // ref = het adres van dit document
+        } catch (fout) {
+          console.error(fout);
+          alert("Verwijderen mislukt.");
+        }
+      });
+      regel.append(" ", wisKnop); // knop achter de tekst zetten
       lijstElement.appendChild(regel);
     });
   }, (fout) => {
