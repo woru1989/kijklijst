@@ -1,6 +1,7 @@
 import { app } from "./firebase-config.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, collection, query, orderBy, onSnapshot }
+  from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const auth = getAuth(app);
 
@@ -75,3 +76,30 @@ toevoegKnop.addEventListener("click", async () => {
       resultaat.textContent = "Opslaan mislukt.";
     }
   });
+
+  const lijstElement = document.getElementById("lijst");
+let stopLuisteren = null;
+
+onAuthStateChanged(auth, (gebruiker) => {
+  // Bij uitloggen: niet meer luisteren en de lijst leegmaken
+  if (stopLuisteren) stopLuisteren();
+  stopLuisteren = null;
+  lijstElement.textContent = "";
+  if (!gebruiker) return;
+
+  const vraag = query(collection(db, "instellingen"), orderBy("ticker"));
+
+  stopLuisteren = onSnapshot(vraag, (momentopname) => {
+    lijstElement.textContent = ""; // lijst opnieuw opbouwen
+
+    momentopname.forEach((document_) => {
+      const aandeel = document_.data();
+      const regel = document.createElement("li");
+      regel.textContent = aandeel.ticker + " - " + aandeel.naam;
+      lijstElement.appendChild(regel);
+    });
+  }, (fout) => {
+    console.error(fout);
+    lijstElement.textContent = "Lijst laden mislukt.";
+  });
+});
