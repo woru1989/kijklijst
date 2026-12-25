@@ -19,8 +19,15 @@
   <div id="app-scherm" hidden>
     <h1>Mijn kijklijst</h1>
     <button id="uitloggen">Uitloggen</button>
+    <form id="zoek-form">
+      <input id="ticker" placeholder="Ticker, bv. AAPL" required>
+      <button type="submit">Zoeken</button>
+    </form>
+    <p id="zoek-resultaat"></p>
+    <button id="verkeerd" type="button" hidden>Verkeerd bedrijf?</button>
   </div>
 
   <script type="module" src="auth.js"></script>
+  <script type="module" src="tickers.js"></script>
 </body>
 </html> 
