@@ -1,3 +1,8 @@
+import { app } from "./firebase-config.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const auth = getAuth(app);
+
 const zoekForm = document.getElementById("zoek-form");
 const tickerVeld = document.getElementById("ticker");
 const resultaat = document.getElementById("zoek-resultaat");
@@ -11,8 +16,11 @@ zoekForm.addEventListener("submit", async (event) => {
 
   try {
     // Onze eigen serverfunctie, die op haar beurt Eulerpool vraagt
-    const antwoord = await fetch("/api/zoek?q=" + encodeURIComponent(ticker));
-    if (!antwoord.ok) throw new Error("status " + antwoord.status);
+    const token = await auth.currentUser.getIdToken();
+    const antwoord = await fetch("/api/zoek?q=" + encodeURIComponent(ticker), {
+      headers: { Authorization: "Bearer " + token },
+    });
+        if (!antwoord.ok) throw new Error("status " + antwoord.status);
     const lijst = await antwoord.json(); // JSON-tekst omzetten naar een lijst
 
     // Liefst exact dezelfde ticker, anders het eerste resultaat
