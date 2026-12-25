@@ -1,0 +1,29 @@
+// Draait op de server van Vercel, niet in de browser
+module.exports = async function handler(req, res) {
+    // q is wat achter ?q= in het adres staat
+    const q = req.query.q;
+    if (!q) {
+      return res.status(400).json({ fout: "Geef een ticker mee, bv. ?q=AAPL" });
+    }
+  
+    // De sleutel komt uit de instellingen van Vercel, niet uit de code
+    const sleutel = process.env.EULERPOOL_API_KEY;
+    if (!sleutel) {
+      return res.status(500).json({ fout: "Sleutel ontbreekt op de server" });
+    }
+  
+    try {
+      const url = "https://api.eulerpool.com/api/1/screener/search/" + encodeURIComponent(q);
+      const antwoord = await fetch(url, {
+        headers: { Authorization: "Bearer " + sleutel },
+      });
+      const tekst = await antwoord.text();
+  
+      // Voorlopig geven we het antwoord ongewijzigd door
+      res.setHeader("Content-Type", "application/json");
+      res.status(antwoord.status).send(tekst);
+    } catch (fout) {
+      console.error(fout);
+      res.status(502).json({ fout: "Eulerpool niet bereikbaar" });
+    }
+  };
