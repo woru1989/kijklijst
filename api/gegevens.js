@@ -31,8 +31,25 @@ async function isToegelaten(req) {
       const antwoord = await fetch(url, {
         headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
       });
-      res.setHeader("Content-Type", "application/json");
-      res.status(antwoord.status).send(await antwoord.text());
+      if (!antwoord.ok) {
+        return res.status(antwoord.status).send(await antwoord.text());
+      }
+      const rijen = await antwoord.json();
+
+      // Aantal aandelen uit het laatste gerapporteerde jaar
+      const gerapporteerd = rijen.filter((r) => !r.period.endsWith("e"));
+      const aandelen = gerapporteerd.at(-1)?.shares;
+
+      const jaren = rijen.map((r) => {
+        const schatting = r.period.endsWith("e");
+        let eps = r.diluted_eps ?? null;
+        if (schatting) {
+          eps = r.netIncome != null && aandelen ? r.netIncome / aandelen : null;
+        }
+        return { jaar: Number(r.period.slice(0, 4)), schatting, omzet: r.revenue ?? null, eps };
+      });
+
+      res.status(200).json(jaren);
     } catch (fout) {
       console.error(fout);
       res.status(502).json({ fout: "Eulerpool niet bereikbaar" });
