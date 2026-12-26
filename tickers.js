@@ -36,10 +36,17 @@ function voegBij(oudeJaren, nieuweJaren, status) {
     return Object.values(perJaar).sort((a, b) => a.jaar - b.jaar);
   }
 
-async function verversGegevens(document_) {
-  if (bezig.has(document_.id)) return; // niet twee keer tegelijk
-  bezig.add(document_.id);
-  const ticker = document_.data().ticker;
+  let rij = Promise.resolve(); // de wachtrij, in het begin leeg
+
+  // Zet een aandeel achteraan in de rij
+  function verversGegevens(document_) {
+    if (bezig.has(document_.id)) return; // staat al in de rij
+    bezig.add(document_.id);
+    rij = rij.then(() => haalOp(document_)); // start pas als de vorige klaar is
+  }
+  
+  async function haalOp(document_) {
+    const ticker = document_.data().ticker;
 
   try {
     const token = await auth.currentUser.getIdToken();
