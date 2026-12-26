@@ -1,6 +1,6 @@
 # TECHNIEK: gekozen onderdelen
 
-*Laatst bijgewerkt: 20/12/2026*
+*Laatst bijgewerkt: 26/12/2026*
 
 Welke bouwstenen Kijklijst gebruikt en waarom. Wat nog niet gekozen is, staat onderaan.
 
@@ -12,7 +12,7 @@ Welke bouwstenen Kijklijst gebruikt en waarom. Wat nog niet gekozen is, staat on
 | Database | Firestore (Firebase) | Je kent het uit het oude project. |
 | Login | Firebase Authentication, één account | Enkel jij moet erin kunnen. De beveiligingsregels van Firestore laten enkel dat account lezen en schrijven. |
 | Dagelijkse verversing | Eén Vercel cron job per dag | Het Hobby-plan staat één run per dag toe. Dat is genoeg voor dagkoersen (zie PRODUCT.md). |
-| Eulerpool-sleutel | Enkel op de server (Vercel-omgevingsvariabele) | Hij staat nooit in de frontend. Nog te bevestigen na test 3 in DATA.md. |
+| Eulerpool-sleutel | Enkel op de server (Vercel-omgevingsvariabele) | Hij staat nooit in de frontend. Bevestigd: werkt vanaf Vercel. Gratis plan: 100 aanvragen per dag.
 | Schermen | Gewone HTML, CSS en JavaScript, zonder framework | Dat gebruikte je in het oude project, dus er komt geen nieuw framework bij het leren. Overstappen kan later, omdat gegevens en server apart staan. |
 
 ## Regels voor de database

@@ -4,7 +4,7 @@
 
 ## Fase
 
-Bouwen. Fase 0, 1 en 2 zijn klaar. Fase 3 is bezig: 3a tot 3f zijn klaar.
+Bouwen. Fase 0, 1, 2 en 4 zijn klaar. Fase 3 is bijna klaar: enkel het slim verversen van de cijfers ontbreekt.
 
 ## Klaar
 
@@ -23,13 +23,14 @@ Bouwen. Fase 0, 1 en 2 zijn klaar. Fase 3 is bezig: 3a tot 3f zijn klaar.
 
 ## Nog te doen
 
-1. De laatste tests uit DATA.md (50 aanroepen, kalender) tijdens fase 3 en later
+1. De kalendertest uit DATA.md (later)
+2. De 50 aanroepen zijn getest: ze stuitten op de daglimiet van 100 per dag
 
 ## Aandachtspunten uit het oude project
 
 - **De Eulerpool-blokkade vanaf servers is op 23/11/2026 niet meer te reproduceren.** In het oude project gaf een aanroep vanaf Vercel een lege 502\. Een test vanaf een Vercel-functie gaf nu 200, zowel met de sleutel in de URL als in een header. De oorzaak van de oude fout is onbekend, dus we testen nog onder belasting. De sleutel kan daardoor op de server blijven.  
 - **Het gratis Eulerpool-plan geeft dagkoersen, geen koersen van 15 minuten oud.** Op 4/12/2026 gaven zowel de bulkroute als de koershistoriek tijdens beursuren de slotkoers van de vorige handelsdag of ouder. Beslist op 4/12/2026: dagkoersen zijn voor mijn werkwijze genoeg (zie DATA.md, sectie 4).  
-- **Foute nulwaarden in EPS** bij sommige jaren (bijvoorbeeld LVMH 2018/2019). Verklaard op 3/12/2026: die records hebben 0 analisten, dus het is geen schatting maar "geen gegevens". Er zit geen `filed`\-datum in de estimates-data. Voorgestelde regel: een record met 0 analisten telt niet.  
+- **Foute nulwaarden in EPS** bij sommige jaren (bijvoorbeeld LVMH 2018/2019). Verklaard op 3/12/2026: die records hebben 0 analisten, dus het is geen schatting maar "geen gegevens". Er zit geen `filed`\-datum in de estimates-data.   
 - **Onverklaarde knik in de verwachte omzet** van AAPL rond 2029, niet onderzocht.  
 - **Geen test met IFRS-bedrijven** voor de omzet-tags (die waren gebaseerd op US-GAAP).  
 - **Trage opening** van de watchlist, omdat tickers één voor één geladen werden en alles bij het openen werd opgehaald.  

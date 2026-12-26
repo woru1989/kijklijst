@@ -2,7 +2,7 @@
 
 Een persoonlijke website om aandelen op te volgen die ik zelf selecteer, met mijn eigen multiples en koop- en verkoopdoelen. Gebouwd als leerproject, vanaf nul en zonder eerdere programmeerervaring.
 
-*Status: ontwerpfase, nog geen code. Zie STATUS.md.*
+*Status: in opbouw. Zie STATUS.md.*
 
 ## Kort
 
@@ -23,9 +23,8 @@ Een persoonlijke website om aandelen op te volgen die ik zelf selecteer, met mij
 | WERKAFSPRAKEN.md | Hoe ik met AI samenwerk aan de code |
 | TECHNIEK.md | Welke technieken gebruiken we |
 | ROADMAP.md | bouwfases |
+| CHANGELOG.md | Wat er wanneer veranderd is |
 
-
- Nog te schrijven: CHANGELOG.md.
 
 ## Werkomgeving
 
