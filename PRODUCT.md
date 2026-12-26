@@ -1,6 +1,6 @@
 # PRODUCT: visie en scope
 
-*Laatst bijgewerkt: 04/12/2026*
+*Laatst bijgewerkt: 26/12/2026*
 
 ## Visie
 
@@ -19,6 +19,8 @@ Bij het toevoegen vul ik enkel de ticker in. Mijn multiples bepaal ik later, nad
 ## Regel voor het uitroepteken
 
 Omzet en winst (EPS) zijn in elk van de laatste 5 gerapporteerde jaren hoger dan het jaar ervoor, en de verwachting voor dit jaar en volgend jaar ligt ook hoger. Voldoet een bedrijf daar niet aan, dan krijgt het een `!`.
+
+Ontbreken er cijfers om dit te beoordelen, dan krijgt het bedrijf ook een `!`, met als reden dat de gegevens ontbreken.
 
 Het uitroepteken is een signaal, geen filter. Een zwak jaar sluit een aandeel niet uit. Door erop te tikken zie ik welk jaar de regel breekt.
 

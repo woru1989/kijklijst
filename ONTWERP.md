@@ -72,7 +72,10 @@ De lijst moet meteen openen. In het oude project duurde dat lang.
 | Koopmultiple bereikt in een jaar | Fwd PE Low ≤ koopmultiple |
 | Verkoopmultiple bereikt in een jaar | Fwd PE High ≥ verkoopmultiple |
 
+
 De koers in deze formules is de slotkoers van de vorige handelsdag. Hoog en laag van het lopende jaar gelden tot nu toe. Bedragen staan in de eigen valuta van het aandeel (aanname uit het oude project, waar omrekenen tot fouten leidde).
+
+Een PE-cel krijgt pas kleur als de kolom minstens 3 jaren met een waarde heeft. Bij een ontbrekende of niet-positieve EPS is er geen PE.
 
 ## Nog uit te werken
 
