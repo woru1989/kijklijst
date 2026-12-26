@@ -96,3 +96,4 @@ async function isToegelaten(req) {
         ? { datum: new Date(slot.timestamp).toISOString().slice(0, 10), koers: slot.price }
         : null,
     });
+};
