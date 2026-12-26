@@ -28,11 +28,17 @@ async function verversGegevens(document_) {
     if (!antwoord.ok) throw new Error("status " + antwoord.status);
     const gegevens = await antwoord.json();
 
-    await updateDoc(document_.ref, {
-      jaren: gegevens.jaren,
-      laatste: gegevens.laatste,
-      opgehaald: new Date().toLocaleDateString("sv-SE"),
-    });
+      // Cijfers in een eigen verzameling, met dezelfde naam (de ISIN)
+      await setDoc(doc(db, "jaargegevens", document_.id), {
+        jaren: gegevens.jaren,
+        laatste: gegevens.laatste,
+      });
+  
+      // Pas als dat gelukt is: noteren dat vandaag is opgehaald
+      await updateDoc(document_.ref, {
+        opgehaald: new Date().toLocaleDateString("sv-SE"),
+      });
+      
     console.log(ticker, "opgeslagen");
   } catch (fout) {
     console.error(ticker, fout);
