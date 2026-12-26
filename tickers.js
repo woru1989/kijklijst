@@ -114,8 +114,8 @@ onAuthStateChanged(auth, (gebruiker) => {
       dataKnop.textContent = "Gegevens";
       dataKnop.addEventListener("click", async () => {
         const token = await auth.currentUser.getIdToken();
-        const antwoord = await fetch("/api/gegevens?soort=koers&isin=" + document_.id, {
-                      headers: { Authorization: "Bearer " + token },
+        const antwoord = await fetch("/api/gegevens?isin=" + document_.id, {
+        headers: { Authorization: "Bearer " + token },
         });
         console.log(aandeel.ticker, antwoord.status, await antwoord.text());
       });
