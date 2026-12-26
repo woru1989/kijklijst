@@ -73,7 +73,7 @@ async function isToegelaten(req) {
     const code = encodeURIComponent(isin);
     // allSettled wacht op allebei, ook als er één mislukt
     const [cijfers, koersen] = await Promise.allSettled([
-      vraagEulerpool("equity/incomestatementX/" + code),
+      vraagEulerpool("equity/incomestatement/" + code),
       vraagEulerpool("equity/quotes/" + code + "?from=1980-01-01"),
     ]);
 
