@@ -19,29 +19,14 @@ async function isToegelaten(req) {
     return gegevens.users?.[0]?.localId === process.env.TOEGESTANE_UID;
   }
   
-  // Vraagt iets aan Eulerpool en geeft de gegevens terug
-  async function vraagEulerpool(pad) {
-    for (let poging = 1; poging <= 4; poging++) {
-      const antwoord = await fetch("https://api.eulerpool.com/api/1/" + pad, {
-        headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
-      });
-      if (antwoord.ok) return antwoord.json();
-            // Tijdelijk: toon wat Eulerpool over de limiet meldt
-            if (antwoord.status === 429) {
-                console.log("429 headers:", JSON.stringify(Object.fromEntries(antwoord.headers)));
-                console.log("429 bericht:", await antwoord.text());
-              }
-
-      // Alleen bij "te druk" (429) heeft opnieuw proberen zin
-      if (antwoord.status !== 429 || poging === 4) {
-        throw new Error(pad + " gaf status " + antwoord.status);
+    // Vraagt iets aan Eulerpool en geeft de gegevens terug
+    async function vraagEulerpool(pad) {
+        const antwoord = await fetch("https://api.eulerpool.com/api/1/" + pad, {
+          headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
+        });
+        if (!antwoord.ok) throw new Error(pad + " gaf status " + antwoord.status);
+        return antwoord.json();
       }
-
-      // Wachten: 1, 2 en dan 4 seconden, plus een willekeurig stukje
-      const wachttijd = 1000 * 2 ** (poging - 1) + Math.random() * 1000;
-      await new Promise((klaar) => setTimeout(klaar, wachttijd));
-    }
-  }
 
   // Maakt van cijfers en dagkoersen samen één lijst per jaar
   function voegSamen(rijen, punten) {
@@ -86,18 +71,25 @@ async function isToegelaten(req) {
     if (!isin) return res.status(400).json({ fout: "Geef een ISIN mee" });
   
     const code = encodeURIComponent(isin);
-    // allSettled wacht op allebei, ook als er één mislukt
-    const [cijfers, koersen] = await Promise.allSettled([
-      vraagEulerpool("equity/incomestatement/" + code),
-      vraagEulerpool("equity/quotes/" + code + "?from=1980-01-01"),
-    ]);
+       // Alleen bij ?cijfers=nee slaan we de cijfers over
+       const wilCijfers = req.query.cijfers !== "nee";
 
-    const status = {
-      cijfers: cijfers.status === "fulfilled", // fulfilled = gelukt
-      koersen: koersen.status === "fulfilled",
-    };
-    if (!status.cijfers) console.error(cijfers.reason);
-    if (!status.koersen) console.error(koersen.reason);
+       // allSettled wacht op allebei, ook als er één mislukt
+       const [cijfers, koersen] = await Promise.allSettled([
+         wilCijfers
+           ? vraagEulerpool("equity/incomestatement/" + code)
+           : Promise.resolve([]), // niets vragen, lege lijst
+         vraagEulerpool("equity/quotes/" + code + "?from=1980-01-01"),
+       ]);
+   
+       const status = {
+         // null = niet gevraagd, dus niet gelukt en niet mislukt
+         cijfers: wilCijfers ? cijfers.status === "fulfilled" : null,
+         koersen: koersen.status === "fulfilled",
+       };
+
+        if (status.cijfers === false) console.error(cijfers.reason);
+        if (!status.koersen) console.error(koersen.reason);
 
     // Bij een mislukt onderdeel werken we met een lege lijst
     const rijen = status.cijfers ? cijfers.value : [];
