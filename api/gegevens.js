@@ -28,8 +28,7 @@ async function isToegelaten(req) {
   
     try {
         if (req.query.soort === "koers") {
-            const koersUrl = "https://api.eulerpool.com/api/1/equity/quotes/" + encodeURIComponent(isin);
-            const koersAntwoord = await fetch(koersUrl, {
+            const koersUrl = "https://api.eulerpool.com/api/1/equity/quotes/" + encodeURIComponent(isin) + "?from=1980-01-01";            const koersAntwoord = await fetch(koersUrl, {
               headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
             });
             if (!koersAntwoord.ok) {
