@@ -35,3 +35,23 @@ export function mediaan(waarden) {
     if (band.boven === band.onder) return null; // anders delen door nul
     return (huidig - band.onder) / (band.boven - band.onder);
   }
+
+  // Vult elk jaar aan met de vier PE-waarden
+export function peTabel(jaren) {
+    return jaren.map((j) => {
+      // Voor Fwd PE hebben we de winst van het volgende jaar nodig
+      const volgend = jaren.find((v) => v.jaar === j.jaar + 1);
+      const epsVolgend = volgend ? volgend.eps : null;
+  
+      // Zonder koers is er ook geen PE
+      const deel = (koers, eps) => (koers === null ? null : pe(koers, eps));
+  
+      return {
+        ...j, // alles wat al in dat jaar zat
+        peLaag: deel(j.laag, j.eps),
+        peHoog: deel(j.hoog, j.eps),
+        fwdPeLaag: deel(j.laag, epsVolgend),
+        fwdPeHoog: deel(j.hoog, epsVolgend),
+      };
+    });
+  }
