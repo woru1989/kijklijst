@@ -27,6 +27,23 @@ async function isToegelaten(req) {
     if (!isin) return res.status(400).json({ fout: "Geef een ISIN mee" });
   
     try {
+        if (req.query.soort === "koers") {
+            const koersUrl = "https://api.eulerpool.com/api/1/equity/quotes/" + encodeURIComponent(isin);
+            const koersAntwoord = await fetch(koersUrl, {
+              headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
+            });
+            if (!koersAntwoord.ok) {
+              return res.status(koersAntwoord.status).send(await koersAntwoord.text());
+            }
+            const punten = await koersAntwoord.json();
+            if (!Array.isArray(punten)) return res.status(200).json(punten);
+            return res.status(200).json({
+              aantal: punten.length,
+              eerste: punten.slice(0, 3),
+              laatste: punten.slice(-3),
+            });
+          }
+
         const url = "https://api.eulerpool.com/api/1/equity/incomestatement/" + encodeURIComponent(isin);
       const antwoord = await fetch(url, {
         headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },

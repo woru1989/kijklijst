@@ -23,8 +23,8 @@ zoekForm.addEventListener("submit", async (event) => {
   try {
     // Onze eigen serverfunctie, die op haar beurt Eulerpool vraagt
     const token = await auth.currentUser.getIdToken();
-    const antwoord = await fetch("/api/zoek?q=" + encodeURIComponent(ticker), {
-      headers: { Authorization: "Bearer " + token },
+    const antwoord = await fetch("/api/gegevens?soort=koers&isin=" + document_.id, {
+              headers: { Authorization: "Bearer " + token },
     });
         if (!antwoord.ok) throw new Error("status " + antwoord.status);
     const lijst = await antwoord.json(); // JSON-tekst omzetten naar een lijst
