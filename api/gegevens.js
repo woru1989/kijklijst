@@ -70,23 +70,29 @@ async function isToegelaten(req) {
     const isin = req.query.isin;
     if (!isin) return res.status(400).json({ fout: "Geef een ISIN mee" });
   
-    try {
-      const code = encodeURIComponent(isin);
-      // Beide vragen tegelijk versturen en op allebei wachten
-      const [rijen, punten] = await Promise.all([
-        vraagEulerpool("equity/incomestatement/" + code),
-        vraagEulerpool("equity/quotes/" + code + "?from=1980-01-01"),
-      ]);
-  
-      const slot = punten.at(-1);
-      res.status(200).json({
-        jaren: voegSamen(rijen, punten),
-        laatste: slot
-          ? { datum: new Date(slot.timestamp).toISOString().slice(0, 10), koers: slot.price }
-          : null,
-      });
-    } catch (fout) {
-      console.error(fout);
-      res.status(502).json({ fout: "Gegevens ophalen mislukt" });
-    }
-  };
+    const code = encodeURIComponent(isin);
+    // allSettled wacht op allebei, ook als er één mislukt
+    const [cijfers, koersen] = await Promise.allSettled([
+      vraagEulerpool("equity/incomestatement/" + code),
+      vraagEulerpool("equity/quotes/" + code + "?from=1980-01-01"),
+    ]);
+
+    const status = {
+      cijfers: cijfers.status === "fulfilled", // fulfilled = gelukt
+      koersen: koersen.status === "fulfilled",
+    };
+    if (!status.cijfers) console.error(cijfers.reason);
+    if (!status.koersen) console.error(koersen.reason);
+
+    // Bij een mislukt onderdeel werken we met een lege lijst
+    const rijen = status.cijfers ? cijfers.value : [];
+    const punten = status.koersen ? koersen.value : [];
+    const slot = punten.at(-1);
+
+    res.status(200).json({
+      status,
+      jaren: voegSamen(rijen, punten),
+      laatste: slot
+        ? { datum: new Date(slot.timestamp).toISOString().slice(0, 10), koers: slot.price }
+        : null,
+    });

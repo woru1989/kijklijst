@@ -28,6 +28,12 @@ async function verversGegevens(document_) {
     if (!antwoord.ok) throw new Error("status " + antwoord.status);
     const gegevens = await antwoord.json();
 
+        // Voorlopig niets opslaan als er iets ontbreekt, zodat goede data blijft staan
+        if (!gegevens.status.cijfers || !gegevens.status.koersen) {
+            console.warn(ticker, "onvolledig", gegevens.status);
+            return;
+          }
+
       // Cijfers in een eigen verzameling, met dezelfde naam (de ISIN)
       await setDoc(doc(db, "jaargegevens", document_.id), {
         jaren: gegevens.jaren,
