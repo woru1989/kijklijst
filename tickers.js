@@ -139,8 +139,10 @@ onAuthStateChanged(auth, (gebruiker) => {
         // confirm toont een venster met OK en Annuleren
         if (!confirm(aandeel.naam + " verwijderen?")) return;
         try {
-          await deleteDoc(document_.ref); // ref = het adres van dit document
-        } catch (fout) {
+          // Eerst de cijfers wissen, dan het aandeel zelf
+          await deleteDoc(doc(db, "jaargegevens", document_.id));
+          await deleteDoc(document_.ref);
+                } catch (fout) {
           console.error(fout);
           alert("Verwijderen mislukt.");
         }
