@@ -25,7 +25,7 @@ Welke bouwstenen Kijklijst gebruikt en waarom. Wat nog niet gekozen is, staat on
 
 - De cron job roept een route op de site aan. Die route is beveiligd met `CRON_SECRET`: Vercel stuurt het geheim mee en de route weigert aanroepen zonder.
 - Elk onderdeel (koers, omzet, EPS, hoog en laag) slaagt of faalt apart. Een fout bij één aandeel stopt de rest niet.
-- Een record met 0 analisten telt niet als schatting (zie DATA.md, sectie 4).
+- Verwachte jaren komen uit `incomestatement`. Het aantal analisten is niet bekend (zie DATA.md, sectie 8).
 - Bij een storing blijft de laatst gekende waarde staan, met "laatst bijgewerkt".
 
 ## Aandachtspunten

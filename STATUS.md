@@ -1,10 +1,10 @@
 # STATUS
 
-*Laatst bijgewerkt: 25/12/2026*
+*Laatst bijgewerkt: 26/12/2026*
 
 ## Fase
 
-Bouwen. Fase 0, 1 en 2 uit ROADMAP.md zijn klaar
+Bouwen. Fase 0, 1 en 2 zijn klaar. Fase 3 is bezig: 3a tot 3f zijn klaar.
 
 ## Klaar
 
@@ -45,8 +45,9 @@ Bouwen. Fase 0, 1 en 2 uit ROADMAP.md zijn klaar
 
 ## Volgende stap
 
-&nbsp;
+Klaar: `api/gegevens.js` haalt omzet, EPS, hoog, laag en laatste koers op. De app bewaart die in Firestore en ververst ze bij de eerste opening van de dag.
 
-Fase 3 uit ROADMAP.md: gegevens ophalen (omzet, EPS en koershistoriek).
-
-&nbsp;
+Nog te doen:
+- Jaargegevens verplaatsen van `instellingen` naar een eigen verzameling.
+- Status per onderdeel en knop "Opnieuw proberen".
+- Test met 50 aanroepen.

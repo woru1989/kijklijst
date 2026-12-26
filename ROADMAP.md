@@ -1,6 +1,6 @@
 # ROADMAP: bouwfases
 
-*Laatst bijgewerkt: 20/12/2026 (eerste versie, nog te bespreken)*
+*Laatst bijgewerkt: 26/12/2026 (eerste versie, nog te bespreken)*
 
 Elke fase levert iets op dat werkt en dat je zelf kunt testen. Binnen een fase werken we in kleine stappen: één wijziging, testen, committen (zie WERKAFSPRAKEN.md). De volgorde is een voorstel. De grootte van de fases is een inschatting en kan veranderen.
 
@@ -28,3 +28,5 @@ Elke fase levert iets op dat werkt en dat je zelf kunt testen. Binnen een fase w
 - **Overgang van Vercel Cron naar Schedules** (zie TECHNIEK.md): bekijken bij fase 9.
 - **Fase 0 moet vroeg een deploy naar Vercel bevatten**, omdat de serverbestanden waarschijnlijk niet in de preview van StackBlitz draaien.
 - **IFRS-bedrijven en de onverklaarde knik in de verwachte omzet van AAPL** (zie STATUS.md): testen in fase 3.
+- **Fase 9:** verversen gebeurt al bij het openen van de app. Later beslissen of de cron job nog nodig is.
+- **Fase 3:** de regel "0 analisten telt niet" vervalt (zie DATA.md, sectie 8).

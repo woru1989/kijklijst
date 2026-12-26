@@ -1,7 +1,6 @@
 # DATA: gegevens en bronnen
 
-*Laatst bijgewerkt: 04/12/2026*
-
+*Laatst bijgewerkt: 26/12/2026*
 Wat Kijklijst aan gegevens nodig heeft, welke bron dat kan leveren, en wat we nog moeten testen voor we bouwen.
 
 **Hoe betrouwbaar is dit?** Drie soorten informatie, en ze staan telkens aangegeven:
@@ -105,3 +104,13 @@ De API-referentie beschrijft `POST /api/1/market/quotes/bulk`: de laatste koers 
 - Eulerpool is de hoofdbron voor omzet, EPS en koershistoriek.
 - De koersbron wordt een apart onderdeel in de app, zodat een betere bron later kan worden ingeplugd.
 - De sleutel blijft op de server (nog te bevestigen na test 3).
+
+## 8. Tests van 26/12/2026 (vervangt oudere conclusies over estimates)
+
+- `equity/estimates` geeft 403 op het gratis plan: betalende add-on (Pro, 100 dollar per maand).
+- `equity/incomestatement/{isin}` werkt gratis (Apple, LVMH): omzet en EPS per jaar, plus verwachte jaren (`period` eindigt op `e`).
+- Verwachte jaren hebben geen EPS. We berekenen die als verwachte nettowinst / aantal aandelen van het laatste gerapporteerde jaar. Dit is een benadering.
+- Er is geen aantal analisten, dus de regel "0 analisten telt niet" kan niet toegepast worden.
+- Apple EPS 2025: Eulerpool 7,56, volgens mijn informatie rapporteerde Apple 7,46 (nog na te kijken).
+- `equity/quotes/{isin}?from=1980-01-01` werkt gratis: dagelijkse slotkoersen vanaf 1989, gecorrigeerd voor splitsingen. Zonder `from` komt maar één jaar terug.
+- Hoog en laag per jaar zijn de hoogste en laagste slotkoers per kalenderjaar.
