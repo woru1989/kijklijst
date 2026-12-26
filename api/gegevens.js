@@ -36,10 +36,19 @@ async function isToegelaten(req) {
             }
             const punten = await koersAntwoord.json();
             if (!Array.isArray(punten)) return res.status(200).json(punten);
+            const perJaar = {};
+            for (const punt of punten) {
+              const jaar = new Date(punt.timestamp).getUTCFullYear();
+              if (!perJaar[jaar]) {
+                perJaar[jaar] = { jaar, laag: punt.price, hoog: punt.price };
+              } else {
+                perJaar[jaar].laag = Math.min(perJaar[jaar].laag, punt.price);
+                perJaar[jaar].hoog = Math.max(perJaar[jaar].hoog, punt.price);
+              }
+            }
             return res.status(200).json({
-              aantal: punten.length,
-              eerste: punten.slice(0, 3),
-              laatste: punten.slice(-3),
+              jaren: Object.values(perJaar),
+              laatste: punten.at(-1),
             });
           }
 
