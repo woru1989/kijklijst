@@ -26,8 +26,6 @@ zoekForm.addEventListener("submit", async (event) => {
     const antwoord = await fetch("/api/zoek?q=" + encodeURIComponent(ticker), {
         headers: { Authorization: "Bearer " + token },
       });
-              headers: { Authorization: "Bearer " + token },
-    });
         if (!antwoord.ok) throw new Error("status " + antwoord.status);
     const lijst = await antwoord.json(); // JSON-tekst omzetten naar een lijst
 
