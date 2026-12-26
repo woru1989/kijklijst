@@ -92,3 +92,32 @@ export function peKleur(waarde, kolom) {
     if (hoger < derde) return "oranje";
     return null; // middelste derde: geen kleur
   }
+
+  // Geeft de jaren die de groeiregel breken. Lege lijst = geen "!"
+export function zwakkeJaren(jaren, ditJaar) {
+    // Jaren met alleen koersen (geen cijfers) tellen niet mee
+    const gerapporteerd = jaren
+      .filter((j) => !j.schatting && (j.omzet !== null || j.eps !== null))
+      .slice(-6); // 6 jaren geven 5 vergelijkingen
+    const verwacht = jaren.filter((j) => j.schatting && j.jaar <= ditJaar + 1);
+    const rij = [...gerapporteerd, ...verwacht];
+  
+    const redenen = [];
+    for (let i = 1; i < rij.length; i++) {
+      for (const veld of ["omzet", "eps"]) {
+        const vorig = rij[i - 1][veld];
+        const nu = rij[i][veld];
+        if (vorig === null || nu === null) {
+          redenen.push({ jaar: rij[i].jaar, wat: veld + " ontbreekt" });
+        } else if (nu <= vorig) {
+          redenen.push({ jaar: rij[i].jaar, wat: veld + " niet gestegen" });
+        }
+      }
+    }
+  
+    // Zonder verwachting voor volgend jaar kunnen we niet oordelen
+    if (!rij.some((j) => j.jaar === ditJaar + 1)) {
+      redenen.push({ jaar: ditJaar + 1, wat: "geen cijfers" });
+    }
+    return redenen;
+  }
