@@ -173,6 +173,20 @@ onAuthStateChanged(auth, (gebruiker) => {
       dataKnop.textContent = "Gegevens";
       dataKnop.addEventListener("click", () => verversGegevens(document_));
       regel.append(" ", dataKnop);
+            // status bestaat pas na een ophaalronde, vandaar de eerste controle
+            const status = aandeel.status;
+            if (status && (!status.cijfers || !status.koersen)) {
+              const mist = [];
+              if (!status.cijfers) mist.push("cijfers");
+              if (!status.koersen) mist.push("koersen");
+      
+              const opnieuwKnop = document.createElement("button");
+              opnieuwKnop.type = "button";
+              opnieuwKnop.textContent = "Opnieuw proberen";
+              opnieuwKnop.addEventListener("click", () => verversGegevens(document_));
+      
+              regel.append(" Mislukt: " + mist.join(" en ") + " ", opnieuwKnop);
+            }
       if (aandeel.opgehaald !== new Date().toLocaleDateString("sv-SE")) {
         verversGegevens(document_);
       }
