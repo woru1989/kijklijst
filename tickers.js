@@ -1,6 +1,6 @@
 import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, deleteDoc, collection, query, orderBy, onSnapshot }
+import { getFirestore, doc, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const auth = getAuth(app);
@@ -117,8 +117,21 @@ onAuthStateChanged(auth, (gebruiker) => {
         const antwoord = await fetch("/api/gegevens?isin=" + document_.id, {
         headers: { Authorization: "Bearer " + token },
         });
-        console.log(aandeel.ticker, antwoord.status, await antwoord.text());
-      });
+        if (!antwoord.ok) {
+            console.error(aandeel.ticker, antwoord.status, await antwoord.text());
+            return;
+          }
+          const gegevens = await antwoord.json();
+          try {
+            await updateDoc(document_.ref, {
+              jaren: gegevens.jaren,
+              laatste: gegevens.laatste,
+              opgehaald: new Date().toLocaleDateString("sv-SE"),
+            });
+            console.log(aandeel.ticker, "opgeslagen");
+          } catch (fout) {
+            console.error(fout);
+          }      });
       regel.append(" ", dataKnop);
       regel.append(" ", wisKnop); // knop achter de tekst zetten
       lijstElement.appendChild(regel);
