@@ -1,6 +1,6 @@
 import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, updateDoc, deleteDoc, deleteField, collection, query, orderBy, onSnapshot }
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const auth = getAuth(app);
@@ -15,6 +15,27 @@ let gevonden = null; // het laatst gevonden bedrijf onthouden
 
 const bezig = new Set(); // aandelen die nu worden opgehaald
 
+// Legt de nieuwe jaren over de oude, alleen voor de onderdelen die gelukt zijn
+function voegBij(oudeJaren, nieuweJaren, status) {
+    const perJaar = {};
+    for (const oud of oudeJaren) perJaar[oud.jaar] = { ...oud }; // ... maakt een kopie
+  
+    for (const nieuw of nieuweJaren) {
+      if (!perJaar[nieuw.jaar]) perJaar[nieuw.jaar] = { ...nieuw };
+      const v = perJaar[nieuw.jaar];
+      if (status.cijfers) {
+        v.schatting = nieuw.schatting;
+        v.omzet = nieuw.omzet;
+        v.eps = nieuw.eps;
+      }
+      if (status.koersen) {
+        v.laag = nieuw.laag;
+        v.hoog = nieuw.hoog;
+      }
+    }
+    return Object.values(perJaar).sort((a, b) => a.jaar - b.jaar);
+  }
+
 async function verversGegevens(document_) {
   if (bezig.has(document_.id)) return; // niet twee keer tegelijk
   bezig.add(document_.id);
@@ -28,24 +49,18 @@ async function verversGegevens(document_) {
     if (!antwoord.ok) throw new Error("status " + antwoord.status);
     const gegevens = await antwoord.json();
 
-        // Voorlopig niets opslaan als er iets ontbreekt, zodat goede data blijft staan
-        if (!gegevens.status.cijfers || !gegevens.status.koersen) {
-            console.warn(ticker, "onvolledig", gegevens.status);
-            return;
-          }
+    const jaarRef = doc(db, "jaargegevens", document_.id);
+    const oud = (await getDoc(jaarRef)).data() || {}; // leeg bij een nieuw aandeel
 
-      // Cijfers in een eigen verzameling, met dezelfde naam (de ISIN)
-      await setDoc(doc(db, "jaargegevens", document_.id), {
-        jaren: gegevens.jaren,
-        laatste: gegevens.laatste,
-      });
-  
-      // Pas als dat gelukt is: noteren dat vandaag is opgehaald
-      await updateDoc(document_.ref, {
-        opgehaald: new Date().toLocaleDateString("sv-SE"),
-        jaren: deleteField(),   // oud veld wissen
-        laatste: deleteField(), // oud veld wissen
-      });
+    await setDoc(jaarRef, {
+      jaren: voegBij(oud.jaren || [], gegevens.jaren, gegevens.status),
+      laatste: gegevens.status.koersen ? gegevens.laatste : oud.laatste || null,
+    });
+
+    await updateDoc(document_.ref, {
+      opgehaald: new Date().toLocaleDateString("sv-SE"),
+      status: gegevens.status, // nodig voor "Opnieuw proberen"
+    });
 
     console.log(ticker, "opgeslagen");
   } catch (fout) {
