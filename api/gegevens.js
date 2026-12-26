@@ -21,11 +21,21 @@ async function isToegelaten(req) {
   
   // Vraagt iets aan Eulerpool en geeft de gegevens terug
   async function vraagEulerpool(pad) {
-    const antwoord = await fetch("https://api.eulerpool.com/api/1/" + pad, {
-      headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
-    });
-    if (!antwoord.ok) throw new Error(pad + " gaf status " + antwoord.status);
-    return antwoord.json();
+    for (let poging = 1; poging <= 4; poging++) {
+      const antwoord = await fetch("https://api.eulerpool.com/api/1/" + pad, {
+        headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
+      });
+      if (antwoord.ok) return antwoord.json();
+
+      // Alleen bij "te druk" (429) heeft opnieuw proberen zin
+      if (antwoord.status !== 429 || poging === 4) {
+        throw new Error(pad + " gaf status " + antwoord.status);
+      }
+
+      // Wachten: 1, 2 en dan 4 seconden, plus een willekeurig stukje
+      const wachttijd = 1000 * 2 ** (poging - 1) + Math.random() * 1000;
+      await new Promise((klaar) => setTimeout(klaar, wachttijd));
+    }
   }
   
   // Maakt van cijfers en dagkoersen samen één lijst per jaar
