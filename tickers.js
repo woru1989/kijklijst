@@ -13,6 +13,34 @@ const db = getFirestore(app);
 const toevoegKnop = document.getElementById("toevoegen");
 let gevonden = null; // het laatst gevonden bedrijf onthouden
 
+const bezig = new Set(); // aandelen die nu worden opgehaald
+
+async function verversGegevens(document_) {
+  if (bezig.has(document_.id)) return; // niet twee keer tegelijk
+  bezig.add(document_.id);
+  const ticker = document_.data().ticker;
+
+  try {
+    const token = await auth.currentUser.getIdToken();
+    const antwoord = await fetch("/api/gegevens?isin=" + document_.id, {
+      headers: { Authorization: "Bearer " + token },
+    });
+    if (!antwoord.ok) throw new Error("status " + antwoord.status);
+    const gegevens = await antwoord.json();
+
+    await updateDoc(document_.ref, {
+      jaren: gegevens.jaren,
+      laatste: gegevens.laatste,
+      opgehaald: new Date().toLocaleDateString("sv-SE"),
+    });
+    console.log(ticker, "opgeslagen");
+  } catch (fout) {
+    console.error(ticker, fout);
+  } finally {
+    bezig.delete(document_.id);
+  }
+}
+
 zoekForm.addEventListener("submit", async (event) => {
   event.preventDefault(); // anders herlaadt de pagina
   const ticker = tickerVeld.value.trim().toUpperCase();
@@ -112,27 +140,11 @@ onAuthStateChanged(auth, (gebruiker) => {
       const dataKnop = document.createElement("button");
       dataKnop.type = "button";
       dataKnop.textContent = "Gegevens";
-      dataKnop.addEventListener("click", async () => {
-        const token = await auth.currentUser.getIdToken();
-        const antwoord = await fetch("/api/gegevens?isin=" + document_.id, {
-        headers: { Authorization: "Bearer " + token },
-        });
-        if (!antwoord.ok) {
-            console.error(aandeel.ticker, antwoord.status, await antwoord.text());
-            return;
-          }
-          const gegevens = await antwoord.json();
-          try {
-            await updateDoc(document_.ref, {
-              jaren: gegevens.jaren,
-              laatste: gegevens.laatste,
-              opgehaald: new Date().toLocaleDateString("sv-SE"),
-            });
-            console.log(aandeel.ticker, "opgeslagen");
-          } catch (fout) {
-            console.error(fout);
-          }      });
+      dataKnop.addEventListener("click", () => verversGegevens(document_));
       regel.append(" ", dataKnop);
+      if (aandeel.opgehaald !== new Date().toLocaleDateString("sv-SE")) {
+        verversGegevens(document_);
+      }
       regel.append(" ", wisKnop); // knop achter de tekst zetten
       lijstElement.appendChild(regel);
     });
