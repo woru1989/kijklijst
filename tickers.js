@@ -1,6 +1,6 @@
 import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
+import { getFirestore, doc, setDoc, updateDoc, deleteDoc, deleteField, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const auth = getAuth(app);
@@ -37,8 +37,10 @@ async function verversGegevens(document_) {
       // Pas als dat gelukt is: noteren dat vandaag is opgehaald
       await updateDoc(document_.ref, {
         opgehaald: new Date().toLocaleDateString("sv-SE"),
+        jaren: deleteField(),   // oud veld wissen
+        laatste: deleteField(), // oud veld wissen
       });
-      
+
     console.log(ticker, "opgeslagen");
   } catch (fout) {
     console.error(ticker, fout);
