@@ -114,3 +114,4 @@ De API-referentie beschrijft `POST /api/1/market/quotes/bulk`: de laatste koers 
 - Apple EPS 2025: Eulerpool 7,56, volgens mijn informatie rapporteerde Apple 7,46 (nog na te kijken).
 - `equity/quotes/{isin}?from=1980-01-01` werkt gratis: dagelijkse slotkoersen vanaf 1989, gecorrigeerd voor splitsingen. Zonder `from` komt maar één jaar terug.
 - Hoog en laag per jaar zijn de hoogste en laagste slotkoers per kalenderjaar.
+**Daglimiet (26/12/2026):** Eulerpool meldt op het gratis plan 100 aanvragen per dag. Dit vervangt de eerdere aanname van 100.000 per maand.

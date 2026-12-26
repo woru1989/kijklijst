@@ -45,9 +45,12 @@ Bouwen. Fase 0, 1 en 2 zijn klaar. Fase 3 is bezig: 3a tot 3f zijn klaar.
 
 ## Volgende stap
 
-Klaar: `api/gegevens.js` haalt omzet, EPS, hoog, laag en laatste koers op. De app bewaart die in Firestore en ververst ze bij de eerste opening van de dag.
+Fase 4 is klaar: `berekeningen.js` is getest met eigen getallen.
 
-Nog te doen:
-- Jaargegevens verplaatsen van `instellingen` naar een eigen verzameling.
-- Status per onderdeel en knop "Opnieuw proberen".
-- Test met 50 aanroepen.
+Nog te doen in fase 3:
+- Cijfers hoogstens om de 7 dagen ophalen, koersen dagelijks. Stap 1 (server kan cijfers overslaan) staat klaar, nog te testen.
+- Daarna: datum `cijfersOpgehaald` bewaren en hoogstens 10 aandelen met cijfers per dag.
+
+Aandachtspunten:
+- Eulerpool gratis: 100 aanvragen per dag, reset om 00:00 UTC.
+- Boekjaar en kalenderjaar lopen niet bij elk bedrijf gelijk (bv. Apple).
