@@ -182,10 +182,10 @@ onAuthStateChanged(auth, (gebruiker) => {
       regel.append(" ", dataKnop);
             // status bestaat pas na een ophaalronde, vandaar de eerste controle
             const status = aandeel.status;
-            if (status && (!status.cijfers || !status.koersen)) {
-              const mist = [];
-              if (!status.cijfers) mist.push("cijfers");
-              if (!status.koersen) mist.push("koersen");
+            if (status && (status.cijfers === false || !status.koersen)) {
+                              const mist = [];
+                              if (status.cijfers === false) mist.push("cijfers");
+                                            if (!status.koersen) mist.push("koersen");
       
               const opnieuwKnop = document.createElement("button");
               opnieuwKnop.type = "button";
