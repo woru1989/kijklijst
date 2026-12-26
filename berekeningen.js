@@ -77,3 +77,18 @@ export function huidigePe(koers, jaren, ditJaar) {
       ).length,
     };
   }
+
+  // Kleur op basis van de rang binnen dezelfde kolom
+export function peKleur(waarde, kolom) {
+    const getallen = kolom.filter((w) => w !== null);
+    // Met minder dan 3 jaren valt er niets in derden te verdelen
+    if (waarde === null || getallen.length < 3) return null;
+  
+    const derde = getallen.length / 3;
+    const lager = getallen.filter((w) => w < waarde).length;
+    const hoger = getallen.filter((w) => w > waarde).length;
+  
+    if (lager < derde) return "blauw";
+    if (hoger < derde) return "oranje";
+    return null; // middelste derde: geen kleur
+  }
