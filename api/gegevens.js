@@ -26,6 +26,11 @@ async function isToegelaten(req) {
         headers: { Authorization: "Bearer " + process.env.EULERPOOL_API_KEY },
       });
       if (antwoord.ok) return antwoord.json();
+            // Tijdelijk: toon wat Eulerpool over de limiet meldt
+            if (antwoord.status === 429) {
+                console.log("429 headers:", JSON.stringify(Object.fromEntries(antwoord.headers)));
+                console.log("429 bericht:", await antwoord.text());
+              }
 
       // Alleen bij "te druk" (429) heeft opnieuw proberen zin
       if (antwoord.status !== 429 || poging === 4) {
@@ -37,7 +42,7 @@ async function isToegelaten(req) {
       await new Promise((klaar) => setTimeout(klaar, wachttijd));
     }
   }
-  
+
   // Maakt van cijfers en dagkoersen samen één lijst per jaar
   function voegSamen(rijen, punten) {
     const perJaar = {};
