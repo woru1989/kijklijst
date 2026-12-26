@@ -55,3 +55,25 @@ export function peTabel(jaren) {
       };
     });
   }
+
+  // PE en Fwd PE aan de koers van nu
+export function huidigePe(koers, jaren, ditJaar) {
+    const nu = jaren.find((j) => j.jaar === ditJaar);
+    const volgend = jaren.find((j) => j.jaar === ditJaar + 1);
+    return {
+      pe: nu ? pe(koers, nu.eps) : null,
+      fwdPe: volgend ? pe(koers, volgend.eps) : null,
+    };
+  }
+  
+  // Telt de jaren waarin mijn koop- en verkoopmultiple bereikt werden
+  export function multipleBereikt(tabel, koopMultiple, verkoopMultiple) {
+    return {
+      koop: tabel.filter(
+        (j) => j.fwdPeLaag !== null && j.fwdPeLaag <= koopMultiple
+      ).length,
+      verkoop: tabel.filter(
+        (j) => j.fwdPeHoog !== null && j.fwdPeHoog >= verkoopMultiple
+      ).length,
+    };
+  }
