@@ -165,6 +165,8 @@ toevoegKnop.addEventListener("click", async () => {
   const lijstElement = document.getElementById("lijst");
 let stopLuisteren = null;
 
+const openRijen = new Set(); // ISIN's van de rijen die openstaan
+
 onAuthStateChanged(auth, (gebruiker) => {
   // Bij uitloggen: niet meer luisteren en de lijst leegmaken
   if (stopLuisteren) stopLuisteren();
@@ -178,62 +180,83 @@ onAuthStateChanged(auth, (gebruiker) => {
     lijstElement.textContent = ""; // lijst opnieuw opbouwen
 
     momentopname.forEach((document_) => {
-      const aandeel = document_.data();
-      const regel = document.createElement("li");
-      regel.textContent = aandeel.ticker + " - " + aandeel.naam;
-      // Een leeg stukje tekst dat we straks invullen
-const koersTekst = document.createElement("span");
-regel.append(koersTekst);
-
-// De koers staat in de andere verzameling, met dezelfde ISIN als naam
-getDoc(doc(db, "jaargegevens", document_.id))
-  .then((jaarDoc) => {
-    const laatste = jaarDoc.data()?.laatste; // ?. = geen fout als er nog niets is
-    koersTekst.textContent = laatste
-      ? " | " + laatste.koers.toFixed(2) + " " + aandeel.valuta + " (" + laatste.datum + ") "
-      : " | nog geen koers ";
-  })
-  .catch((fout) => console.error(fout));
-      const wisKnop = document.createElement("button");
-      wisKnop.type = "button";
-      wisKnop.textContent = "Verwijderen";
-      wisKnop.addEventListener("click", async () => {
-        // confirm toont een venster met OK en Annuleren
-        if (!confirm(aandeel.naam + " verwijderen?")) return;
-        try {
-          // Eerst de cijfers wissen, dan het aandeel zelf
-          await deleteDoc(doc(db, "jaargegevens", document_.id));
-          await deleteDoc(document_.ref);
-                } catch (fout) {
-          console.error(fout);
-          alert("Verwijderen mislukt.");
+        const aandeel = document_.data();
+        const regel = document.createElement("li");
+      
+        // Altijd zichtbaar: ticker, naam en koers
+        const kop = document.createElement("div");
+        kop.style.cursor = "pointer";
+        const tickerTekst = document.createElement("strong");
+        tickerTekst.textContent = aandeel.ticker;
+        const naamTekst = document.createElement("div");
+        naamTekst.textContent = aandeel.naam;
+        const koersTekst = document.createElement("div");
+        kop.append(tickerTekst, naamTekst, koersTekst);
+      
+        // Alleen zichtbaar als de rij openstaat
+        const details = document.createElement("div");
+        details.hidden = !openRijen.has(document_.id);
+      
+        kop.addEventListener("click", () => {
+          details.hidden = !details.hidden;
+          // Onthouden, want de lijst wordt bij elke wijziging opnieuw opgebouwd
+          if (details.hidden) openRijen.delete(document_.id);
+          else openRijen.add(document_.id);
+        });
+      
+        getDoc(doc(db, "jaargegevens", document_.id))
+          .then((jaarDoc) => {
+            const laatste = jaarDoc.data()?.laatste;
+            koersTekst.textContent = laatste
+              ? laatste.koers.toFixed(2) + " " + aandeel.valuta + " (" + laatste.datum + ")"
+              : "nog geen koers";
+          })
+          .catch((fout) => console.error(fout));
+      
+        const dataKnop = document.createElement("button");
+        dataKnop.type = "button";
+        dataKnop.textContent = "Gegevens";
+        dataKnop.addEventListener("click", () => verversGegevens(document_));
+        details.append(dataKnop);
+      
+        // status bestaat pas na een ophaalronde
+        const status = aandeel.status;
+        if (status && (status.cijfers === false || !status.koersen)) {
+          const mist = [];
+          if (status.cijfers === false) mist.push("cijfers");
+          if (!status.koersen) mist.push("koersen");
+      
+          const opnieuwKnop = document.createElement("button");
+          opnieuwKnop.type = "button";
+          opnieuwKnop.textContent = "Opnieuw proberen";
+          opnieuwKnop.addEventListener("click", () => verversGegevens(document_));
+          details.append(" Mislukt: " + mist.join(" en ") + " ", opnieuwKnop);
         }
+      
+        const wisKnop = document.createElement("button");
+        wisKnop.type = "button";
+        wisKnop.textContent = "Verwijderen";
+        wisKnop.addEventListener("click", async () => {
+          if (!confirm(aandeel.naam + " verwijderen?")) return;
+          try {
+            // Eerst de cijfers wissen, dan het aandeel zelf
+            await deleteDoc(doc(db, "jaargegevens", document_.id));
+            await deleteDoc(document_.ref);
+          } catch (fout) {
+            console.error(fout);
+            alert("Verwijderen mislukt.");
+          }
+        });
+        details.append(" ", wisKnop);
+      
+        if (aandeel.opgehaald !== new Date().toLocaleDateString("sv-SE")) {
+          verversGegevens(document_);
+        }
+      
+        regel.append(kop, details);
+        lijstElement.appendChild(regel);
       });
-      const dataKnop = document.createElement("button");
-      dataKnop.type = "button";
-      dataKnop.textContent = "Gegevens";
-      dataKnop.addEventListener("click", () => verversGegevens(document_));
-      regel.append(" ", dataKnop);
-            // status bestaat pas na een ophaalronde, vandaar de eerste controle
-            const status = aandeel.status;
-            if (status && (status.cijfers === false || !status.koersen)) {
-                              const mist = [];
-                              if (status.cijfers === false) mist.push("cijfers");
-                                            if (!status.koersen) mist.push("koersen");
-      
-              const opnieuwKnop = document.createElement("button");
-              opnieuwKnop.type = "button";
-              opnieuwKnop.textContent = "Opnieuw proberen";
-              opnieuwKnop.addEventListener("click", () => verversGegevens(document_));
-      
-              regel.append(" Mislukt: " + mist.join(" en ") + " ", opnieuwKnop);
-            }
-      if (aandeel.opgehaald !== new Date().toLocaleDateString("sv-SE")) {
-        verversGegevens(document_);
-      }
-      regel.append(" ", wisKnop); // knop achter de tekst zetten
-      lijstElement.appendChild(regel);
-    });
+
   }, (fout) => {
     console.error(fout);
     lijstElement.textContent = "Lijst laden mislukt.";

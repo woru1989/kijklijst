@@ -4,7 +4,7 @@
 
 ## Fase
 
-Bouwen. Fase 0, 1, 2 en 4 zijn klaar. Fase 3 is bijna klaar: enkel het slim verversen van de cijfers ontbreekt.
+Bouwen. Fase 0, 1, 2,3 en 4 zijn klaar. 
 
 ## Klaar
 
