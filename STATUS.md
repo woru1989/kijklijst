@@ -55,3 +55,6 @@ Nog te doen in fase 3:
 Aandachtspunten:
 - Eulerpool gratis: 100 aanvragen per dag, reset om 00:00 UTC.
 - Boekjaar en kalenderjaar lopen niet bij elk bedrijf gelijk (bv. Apple).
+
+Fase 3 en 4 zijn klaar. Cijfers worden om de 7 dagen ververst, hoogstens 10 aandelen per dag.
+Bezig met fase 5 (lijst op de telefoon): eerst de koers tonen.
