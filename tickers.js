@@ -239,6 +239,42 @@ tickerTekst.after(yahooLink);
         const redenTekst = document.createElement("div");
 details.append(redenTekst);
 
+// Optionele GuruFocus-code, bij de instellingen van het aandeel
+const codeVeld = document.createElement("input");
+codeVeld.placeholder = "GuruFocus-code (optioneel)";
+codeVeld.value = aandeel.gurufocus || "";
+
+const bewaarKnop = document.createElement("button");
+bewaarKnop.type = "button";
+bewaarKnop.textContent = "Bewaar";
+bewaarKnop.addEventListener("click", async () => {
+  try {
+    await updateDoc(document_.ref, {
+      gurufocus: codeVeld.value.trim().toUpperCase(),
+    });
+  } catch (fout) {
+    console.error(fout);
+    alert("Bewaren mislukt.");
+  }
+});
+
+const altmanKnop = document.createElement("button");
+altmanKnop.type = "button";
+altmanKnop.textContent = "Check Altman Z";
+altmanKnop.addEventListener("click", () => {
+  const code = aandeel.gurufocus || aandeel.ticker; // leeg veld: ticker gebruiken
+  window.open(
+    "https://www.gurufocus.com/term/zscore/" + encodeURIComponent(code).replace("%3A", ":"),
+    "_blank",
+    "noopener"
+  );
+});
+
+const altmanBlok = document.createElement("div");
+altmanBlok.append(codeVeld, bewaarKnop, altmanKnop);
+details.append(altmanBlok);
+
+
 const bijgewerktTekst = document.createElement("div");
 bijgewerktTekst.textContent = "Laatst bijgewerkt: " + (aandeel.opgehaald || "nog niet");
 details.append(bijgewerktTekst);
