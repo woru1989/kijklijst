@@ -1,10 +1,10 @@
 # STATUS
 
-*Laatst bijgewerkt: 26/12/2026*
+*Laatst bijgewerkt: 27/12/2026*
 
 ## Fase
 
-Bouwen. Fase 0, 1, 2,3 en 4 zijn klaar. 
+Bouwen. Fase 0 tot 5 zijn klaar. De filters Koop en Verkoop zijn verschoven naar fase 6.
 
 ## Klaar
 
@@ -24,7 +24,6 @@ Bouwen. Fase 0, 1, 2,3 en 4 zijn klaar.
 ## Nog te doen
 
 1. De kalendertest uit DATA.md (later)
-2. De 50 aanroepen zijn getest: ze stuitten op de daglimiet van 100 per dag
 
 ## Aandachtspunten uit het oude project
 
@@ -46,15 +45,12 @@ Bouwen. Fase 0, 1, 2,3 en 4 zijn klaar.
 
 ## Volgende stap
 
-Fase 4 is klaar: `berekeningen.js` is getest met eigen getallen.
+Fase 6: mijn multiple per aandeel, koop- en verkoopdoel, afstand tot beide, label KOOP of VERKOOP, notitie, en de filters Koop en Verkoop.
 
-Nog te doen in fase 3:
-- Cijfers hoogstens om de 7 dagen ophalen, koersen dagelijks. Stap 1 (server kan cijfers overslaan) staat klaar, nog te testen.
-- Daarna: datum `cijfersOpgehaald` bewaren en hoogstens 10 aandelen met cijfers per dag.
+Later bekijken:
+- De `!`-regel lijkt streng met de huidige gegevens.
 
 Aandachtspunten:
 - Eulerpool gratis: 100 aanvragen per dag, reset om 00:00 UTC.
 - Boekjaar en kalenderjaar lopen niet bij elk bedrijf gelijk (bv. Apple).
-
-Fase 3 en 4 zijn klaar. Cijfers worden om de 7 dagen ververst, hoogstens 10 aandelen per dag.
-Bezig met fase 5 (lijst op de telefoon): eerst de koers tonen.
+- Bij Europese aandelen kan GuruFocus een eigen code nodig hebben (bv. `XBRU:KBC`).

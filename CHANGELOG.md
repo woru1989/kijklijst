@@ -10,3 +10,9 @@
 
 - Fase 3: gegevens ophalen en apart bewaren, status per onderdeel, "Opnieuw proberen", wachtrij
 - Fase 4: alle berekeningen en de groeiregel
+
+
+## 27/12/2026
+
+- Fase 3 afgerond: cijfers hoogstens om de 7 dagen verversen, max 10 aandelen per dag
+- Fase 5: koers met datum, in- en uitklapbare rij, `!` met reden en jaar, filters Alle en `!`, "laatst bijgewerkt", link naar Yahoo Finance, knop "Check Altman Z" met GuruFocus-veld
