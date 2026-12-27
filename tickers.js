@@ -168,6 +168,30 @@ let stopLuisteren = null;
 
 const openRijen = new Set(); // ISIN's van de rijen die openstaan
 
+const alleKnop = document.getElementById("filter-alle");
+const zwakKnop = document.getElementById("filter-zwak");
+let filterZwak = false; // staat het "!"-filter aan?
+
+// Verbergt de rijen die niet bij het filter horen
+function pasFilterToe() {
+  for (const rij of lijstElement.children) {
+    rij.hidden = filterZwak && rij.dataset.zwak !== "ja";
+  }
+  // De gekozen knop is niet aanklikbaar, zo zie je welk filter aanstaat
+  alleKnop.disabled = !filterZwak;
+  zwakKnop.disabled = filterZwak;
+}
+
+alleKnop.addEventListener("click", () => {
+  filterZwak = false;
+  pasFilterToe();
+});
+
+zwakKnop.addEventListener("click", () => {
+  filterZwak = true;
+  pasFilterToe();
+});
+
 onAuthStateChanged(auth, (gebruiker) => {
   // Bij uitloggen: niet meer luisteren en de lijst leegmaken
   if (stopLuisteren) stopLuisteren();
@@ -226,7 +250,8 @@ details.append(redenTekst);
     if (redenen.length === 0) return;
 
     signaal.textContent = " !";
-    for (const reden of redenen) {
+    regel.dataset.zwak = "ja";
+    pasFilterToe();    for (const reden of redenen) {
       const lijn = document.createElement("div");
       lijn.textContent = "! " + reden.jaar + ": " + reden.wat;
       redenTekst.append(lijn);
@@ -275,6 +300,7 @@ details.append(redenTekst);
         }
       
         regel.append(kop, details);
+        regel.hidden = filterZwak; // blijft verborgen tot blijkt dat er een "!" is
         lijstElement.appendChild(regel);
       });
 
