@@ -1,6 +1,6 @@
 import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
+import { getFirestore, doc, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const auth = getAuth(app);
@@ -51,10 +51,18 @@ function voegBij(oudeJaren, nieuweJaren, status) {
     // Datum van 7 dagen geleden, als tekst zoals "2026-12-20"
 const weekGeleden = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toLocaleDateString("sv-SE");
 const laatsteKeer = document_.data().cijfersOpgehaald; // bestaat nog niet bij de eerste keer
-const cijfersNodig = !laatsteKeer || laatsteKeer <= weekGeleden;
-console.log(ticker, cijfersNodig ? "met cijfers" : "alleen koersen");
+let cijfersNodig = !laatsteKeer || laatsteKeer <= weekGeleden;
 
   try {
+    if (cijfersNodig) {
+        // Alle aandelen waarvan de cijfers vandaag al zijn opgehaald
+        const vandaag = new Date().toLocaleDateString("sv-SE");
+        const alGedaan = await getDocs(
+          query(collection(db, "instellingen"), where("cijfersOpgehaald", "==", vandaag))
+        );
+        if (alGedaan.size >= 1) cijfersNodig = false; // morgen weer een kans
+      }
+      console.log(ticker, cijfersNodig ? "met cijfers" : "alleen koersen");
     const token = await auth.currentUser.getIdToken();
     const extra = cijfersNodig ? "" : "&cijfers=nee";
     const antwoord = await fetch("/api/gegevens?isin=" + document_.id + extra, {
