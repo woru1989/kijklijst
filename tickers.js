@@ -48,9 +48,16 @@ function voegBij(oudeJaren, nieuweJaren, status) {
   async function haalOp(document_) {
     const ticker = document_.data().ticker;
 
+    // Datum van 7 dagen geleden, als tekst zoals "2026-12-20"
+const weekGeleden = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toLocaleDateString("sv-SE");
+const laatsteKeer = document_.data().cijfersOpgehaald; // bestaat nog niet bij de eerste keer
+const cijfersNodig = !laatsteKeer || laatsteKeer <= weekGeleden;
+console.log(ticker, cijfersNodig ? "met cijfers" : "alleen koersen");
+
   try {
     const token = await auth.currentUser.getIdToken();
-    const antwoord = await fetch("/api/gegevens?isin=" + document_.id, {
+    const extra = cijfersNodig ? "" : "&cijfers=nee";
+    const antwoord = await fetch("/api/gegevens?isin=" + document_.id + extra, {
       headers: { Authorization: "Bearer " + token },
     });
     if (!antwoord.ok) throw new Error("status " + antwoord.status);
@@ -68,6 +75,12 @@ function voegBij(oudeJaren, nieuweJaren, status) {
       opgehaald: new Date().toLocaleDateString("sv-SE"),
       status: gegevens.status, // nodig voor "Opnieuw proberen"
     });
+
+    if (gegevens.status.cijfers === true) {
+        await updateDoc(document_.ref, {
+          cijfersOpgehaald: new Date().toLocaleDateString("sv-SE"),
+        });
+      }
 
     console.log(ticker, "opgeslagen");
   } catch (fout) {
