@@ -60,7 +60,7 @@ let cijfersNodig = !laatsteKeer || laatsteKeer <= weekGeleden;
         const alGedaan = await getDocs(
           query(collection(db, "instellingen"), where("cijfersOpgehaald", "==", vandaag))
         );
-        if (alGedaan.size >= 1) cijfersNodig = false; // morgen weer een kans
+        if (alGedaan.size >= 10) cijfersNodig = false; // morgen weer een kans
       }
       console.log(ticker, cijfersNodig ? "met cijfers" : "alleen koersen");
     const token = await auth.currentUser.getIdToken();
@@ -181,6 +181,19 @@ onAuthStateChanged(auth, (gebruiker) => {
       const aandeel = document_.data();
       const regel = document.createElement("li");
       regel.textContent = aandeel.ticker + " - " + aandeel.naam;
+      // Een leeg stukje tekst dat we straks invullen
+const koersTekst = document.createElement("span");
+regel.append(koersTekst);
+
+// De koers staat in de andere verzameling, met dezelfde ISIN als naam
+getDoc(doc(db, "jaargegevens", document_.id))
+  .then((jaarDoc) => {
+    const laatste = jaarDoc.data()?.laatste; // ?. = geen fout als er nog niets is
+    koersTekst.textContent = laatste
+      ? " | " + laatste.koers.toFixed(2) + " " + aandeel.valuta + " (" + laatste.datum + ") "
+      : " | nog geen koers ";
+  })
+  .catch((fout) => console.error(fout));
       const wisKnop = document.createElement("button");
       wisKnop.type = "button";
       wisKnop.textContent = "Verwijderen";
