@@ -2,6 +2,7 @@ import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { zwakkeJaren } from "./berekeningen.js";
 
 const auth = getAuth(app);
 
@@ -192,10 +193,17 @@ onAuthStateChanged(auth, (gebruiker) => {
         naamTekst.textContent = aandeel.naam;
         const koersTekst = document.createElement("div");
         kop.append(tickerTekst, naamTekst, koersTekst);
+
+        // Het uitroepteken naast de ticker, leeg zolang er niets te melden is
+const signaal = document.createElement("strong");
+tickerTekst.after(signaal);
       
         // Alleen zichtbaar als de rij openstaat
         const details = document.createElement("div");
         details.hidden = !openRijen.has(document_.id);
+
+        const redenTekst = document.createElement("div");
+details.append(redenTekst);
       
         kop.addEventListener("click", () => {
           details.hidden = !details.hidden;
@@ -205,13 +213,26 @@ onAuthStateChanged(auth, (gebruiker) => {
         });
       
         getDoc(doc(db, "jaargegevens", document_.id))
-          .then((jaarDoc) => {
-            const laatste = jaarDoc.data()?.laatste;
-            koersTekst.textContent = laatste
-              ? laatste.koers.toFixed(2) + " " + aandeel.valuta + " (" + laatste.datum + ")"
-              : "nog geen koers";
-          })
-          .catch((fout) => console.error(fout));
+  .then((jaarDoc) => {
+    const gegevens = jaarDoc.data();
+    const laatste = gegevens?.laatste;
+    koersTekst.textContent = laatste
+      ? laatste.koers.toFixed(2) + " " + aandeel.valuta + " (" + laatste.datum + ")"
+      : "nog geen koers";
+
+    if (!gegevens) return; // nog niets opgehaald, dus nog niet oordelen
+
+    const redenen = zwakkeJaren(gegevens.jaren || [], new Date().getFullYear());
+    if (redenen.length === 0) return;
+
+    signaal.textContent = " !";
+    for (const reden of redenen) {
+      const lijn = document.createElement("div");
+      lijn.textContent = "! " + reden.jaar + ": " + reden.wat;
+      redenTekst.append(lijn);
+    }
+  })
+  .catch((fout) => console.error(fout));
       
         const dataKnop = document.createElement("button");
         dataKnop.type = "button";
