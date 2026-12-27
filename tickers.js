@@ -221,6 +221,16 @@ onAuthStateChanged(auth, (gebruiker) => {
         // Het uitroepteken naast de ticker, leeg zolang er niets te melden is
 const signaal = document.createElement("strong");
 tickerTekst.after(signaal);
+
+// Pijltje dat Yahoo Finance opent in een nieuw tabblad
+const yahooLink = document.createElement("a");
+yahooLink.textContent = " ↗";
+yahooLink.href = "https://finance.yahoo.com/quote/" + encodeURIComponent(aandeel.ticker);
+yahooLink.target = "_blank";
+yahooLink.rel = "noopener";
+// Voorkomt dat de rij tegelijk open- of dichtklapt
+yahooLink.addEventListener("click", (event) => event.stopPropagation());
+tickerTekst.after(yahooLink);
       
         // Alleen zichtbaar als de rij openstaat
         const details = document.createElement("div");
@@ -228,6 +238,10 @@ tickerTekst.after(signaal);
 
         const redenTekst = document.createElement("div");
 details.append(redenTekst);
+
+const bijgewerktTekst = document.createElement("div");
+bijgewerktTekst.textContent = "Laatst bijgewerkt: " + (aandeel.opgehaald || "nog niet");
+details.append(bijgewerktTekst);
       
         kop.addEventListener("click", () => {
           details.hidden = !details.hidden;
