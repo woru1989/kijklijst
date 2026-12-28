@@ -243,6 +243,15 @@ onAuthStateChanged(auth, (gebruiker) => {
         const doelTekst = document.createElement("div");
 kop.append(doelTekst);
 
+// Koop en verkoop apart, zodat ze later elk een kolom krijgen
+const koopTekst = document.createElement("span");
+const scheiding = document.createElement("span");
+const verkoopTekst = document.createElement("span");
+koopTekst.className = "koop";
+scheiding.className = "scheiding";
+verkoopTekst.className = "verkoop";
+doelTekst.append(koopTekst, scheiding, verkoopTekst);
+
 
 
         // Het uitroepteken naast de ticker, leeg zolang er niets te melden is
@@ -262,6 +271,21 @@ yahooLink.rel = "noopener";
 // Voorkomt dat de rij tegelijk open- of dichtklapt
 yahooLink.addEventListener("click", (event) => event.stopPropagation());
 tickerTekst.after(yahooLink);
+
+// Een span is een onzichtbaar doosje dat gewoon op dezelfde regel blijft
+const tickerBlok = document.createElement("span");
+tickerBlok.append(tickerTekst, yahooLink);
+const signaalBlok = document.createElement("span");
+signaalBlok.append(signaal, labelTekst);
+kop.prepend(tickerBlok, signaalBlok); // prepend = vooraan zetten
+
+// Een class is een naamkaartje waarmee CSS het element kan vinden
+kop.className = "kop";
+tickerBlok.className = "ticker";
+signaalBlok.className = "signaal";
+naamTekst.className = "naam";
+koersTekst.className = "koers";
+doelTekst.className = "doelen";
       
         // Alleen zichtbaar als de rij openstaat
         const details = document.createElement("div");
@@ -404,10 +428,10 @@ details.append(bijgewerktTekst);
         const doelJaar = aandeel.epsBasis === "huidig" ? ditJaar : ditJaar + 1;
         const eps = (gegevens.jaren || []).find((j) => j.jaar === doelJaar)?.eps;
       
-        doelTekst.textContent =
-          doelRegel("Koop", aandeel.koopMultiple, eps, laatste.koers) +
-          " · " +
-          doelRegel("Verkoop", aandeel.verkoopMultiple, eps, laatste.koers);
+        koopTekst.textContent = doelRegel("Koop", aandeel.koopMultiple, eps, laatste.koers);
+scheiding.textContent = " · ";
+verkoopTekst.textContent = doelRegel("Verkoop", aandeel.verkoopMultiple, eps, laatste.koers);
+
 
           if (eps > 0) { // zonder positieve winst is er geen doel
             const labels = [];
