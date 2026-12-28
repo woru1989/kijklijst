@@ -34,6 +34,13 @@ function doelRegel(naam, multiple, eps, koers) {
 function toon(waarde, maakTekst) {
     return waarde == null ? "–" : maakTekst(waarde);
   }
+
+  // Groei tegenover het jaar ervoor, in procenten
+function groei(nu, vorig) {
+    // Vanaf 0 of een verlies is een percentage niet zinvol
+    if (nu == null || vorig == null || vorig <= 0) return "–";
+    return ((nu / vorig - 1) * 100).toFixed(1) + "%";
+  }
   
   // Bouwt de tabel met één rij per jaar
   function maakJaartabel(jaren) {
@@ -42,26 +49,36 @@ function toon(waarde, maakTekst) {
   
     // thead = de bovenste rij met titels
     const titelRij = tabel.createTHead().insertRow();
-    for (const titel of ["Jaar", "Omzet (mln)", "Winst/aandeel", "Laag", "Hoog"]) {
-      const cel = document.createElement("th");
+    for (const titel of ["Jaar", "Omzet (mln)", "Groei", "Winst/aandeel", "Groei", "Laag", "Hoog"]) {
+              const cel = document.createElement("th");
       cel.textContent = titel;
       titelRij.append(cel);
     }
   
-    const romp = tabel.createTBody();
-    for (const j of jaren) {
-      const rij = romp.insertRow(); // nieuwe rij
-      const waarden = [
-        j.jaar + (j.schatting ? "e" : ""), // e = verwachting
-        toon(j.omzet, (w) => Math.round(w / 1000000).toLocaleString("nl-BE")),
-        toon(j.eps, (w) => w.toFixed(2)),
-        toon(j.laag, (w) => w.toFixed(2)),
-        toon(j.hoog, (w) => w.toFixed(2)),
-      ];
-      for (const waarde of waarden) {
-        rij.insertCell().textContent = waarde; // nieuw vakje in de rij
-      }
+     // De jaren waarin de groeiregel breekt (dezelfde regel als voor het "!")
+  const redenen = zwakkeJaren(jaren, new Date().getFullYear());
+  const zwak = new Set(redenen.map((r) => r.jaar));
+
+  const romp = tabel.createTBody();
+  for (const j of jaren) {
+    const vorig = jaren.find((v) => v.jaar === j.jaar - 1); // bestaat niet altijd
+    const rij = romp.insertRow();
+    if (j.schatting) rij.classList.add("schatting");
+    if (zwak.has(j.jaar)) rij.classList.add("breekt");
+
+    const waarden = [
+      j.jaar + (j.schatting ? "e" : "") + (zwak.has(j.jaar) ? " !" : ""),
+      toon(j.omzet, (w) => Math.round(w / 1000000).toLocaleString("nl-BE")),
+      groei(j.omzet, vorig?.omzet), // ?. = alleen als vorig bestaat
+      toon(j.eps, (w) => w.toFixed(2)),
+      groei(j.eps, vorig?.eps),
+      toon(j.laag, (w) => w.toFixed(2)),
+      toon(j.hoog, (w) => w.toFixed(2)),
+    ];
+    for (const waarde of waarden) {
+      rij.insertCell().textContent = waarde;
     }
+  }
     return tabel;
   }
 

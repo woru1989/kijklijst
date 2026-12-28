@@ -53,5 +53,12 @@
         border-bottom: 1px solid #ddd;
         text-align: right; /* getallen rechts uitlijnen */
       }
+
+      .jaartabel tr.schatting { background: #eef0f5; } /* verwachting */
+
+      .jaartabel tr.breekt td:first-child {
+        background: #ffe08a; /* alleen het jaartal markeren */
+        font-weight: bold;
+      }
 }
 
