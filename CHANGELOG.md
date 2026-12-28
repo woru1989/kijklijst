@@ -22,3 +22,5 @@
 - Fase 6: multiples per aandeel, koop- en verkoopdoel, label KOOP en VERKOOP, notitie
 - Afstand tot een doel wordt nu berekend als deel van de koers
 - Filters "Geen !", Koop en Verkoop
+- Fase 7: laptopscherm met kolommen en jaartabel
+- Omzet wordt juist getoond (Eulerpool geeft ze al in miljoenen)

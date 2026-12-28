@@ -4,7 +4,7 @@
 
 ## Fase
 
-Bouwen. Fase 0 tot 6 zijn klaar.
+Bouwen. Fase 0 tot 7 zijn klaar.
 
 ## Klaar
 
@@ -24,6 +24,7 @@ Bouwen. Fase 0 tot 6 zijn klaar.
 - Fase 4 klaar: alle formules in berekeningen.js
 - Fase 5 klaar: lijst op de telefoon met uitklapbare rijen, `!` met reden, Yahoo Finance en Altman Z
 - Fase 6 klaar: multiples en EPS-jaar (dit of volgend jaar) per aandeel, koop- en verkoopdoel met afstand, label KOOP of VERKOOP, notitie, filters Alle, `!`, Geen `!`, Koop en Verkoop
+- Fase 7 klaar: laptopscherm met kolommen (style.css) en jaartabel met groei, markering van zwakke jaren, PE-kleuren en de rijen Minimum, Mediaan, Maximum en Nu
 
 ## Nog te doen
 
@@ -49,10 +50,13 @@ Bouwen. Fase 0 tot 6 zijn klaar.
 
 ## Volgende stap
 
-Fase 7: het laptopscherm, een tabel met kolommen en een opengeklapte rij met jaartabel, kleuren en samenvattende rijen.
+Fase 8: de bandgrafiek en de zijkaart "Waar staat de koers nu?".
 
 Later bekijken:
 - De `!`-regel lijkt streng met de huidige gegevens.
+- Op het laptopscherm staat "Koop" en "Verkoop" dubbel (kolomtitel en tekst).
+- De jaartabel op de telefoon (achter een extra tik).
+- De jaartabel is lang door oude jaren zonder cijfers.
 
 Aandachtspunten:
 - Eulerpool gratis: 100 aanvragen per dag, reset om 00:00 UTC.
