@@ -237,13 +237,15 @@ onAuthStateChanged(auth, (gebruiker) => {
         const doelTekst = document.createElement("div");
 kop.append(doelTekst);
 
-// Label KOOP of VERKOOP, leeg zolang geen doel bereikt is
-const labelTekst = document.createElement("strong");
-signaal.after(labelTekst);
+
 
         // Het uitroepteken naast de ticker, leeg zolang er niets te melden is
 const signaal = document.createElement("strong");
 tickerTekst.after(signaal);
+
+// Label KOOP of VERKOOP, leeg zolang geen doel bereikt is
+const labelTekst = document.createElement("strong");
+signaal.after(labelTekst);
 
 // Pijltje dat Yahoo Finance opent in een nieuw tabblad
 const yahooLink = document.createElement("a");
