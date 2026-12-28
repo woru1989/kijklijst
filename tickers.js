@@ -2,7 +2,7 @@ import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { zwakkeJaren, doelprijs, afstandTotDoel, peTabel, peKleur } from "./berekeningen.js";
+import { zwakkeJaren, doelprijs, afstandTotDoel, peTabel, peKleur, mediaan, huidigePe } from "./berekeningen.js";
 
 const auth = getAuth(app);
 
@@ -43,8 +43,8 @@ function groei(nu, vorig) {
   }
   
   // Bouwt de tabel met één rij per jaar
-  function maakJaartabel(jaren) {
-    const tabel = document.createElement("table");
+  function maakJaartabel(jaren, koers) {
+        const tabel = document.createElement("table");
     tabel.className = "jaartabel";
   
     // thead = de bovenste rij met titels
@@ -87,6 +87,47 @@ function groei(nu, vorig) {
         if (kleur) cel.classList.add(kleur);
       }
   }
+
+    // tfoot = de onderste rijen van de tabel
+    const voet = tabel.createTFoot();
+    const velden = ["peLaag", "peHoog", "fwdPeLaag", "fwdPeHoog"];
+    const maakPe = (w) => toon(w, (x) => x.toFixed(1));
+  
+    const samenvattingen = [
+      ["Minimum", (getallen) => Math.min(...getallen)],
+      ["Mediaan", mediaan],
+      ["Maximum", (getallen) => Math.max(...getallen)],
+    ];
+  
+    for (const [naam, bereken] of samenvattingen) {
+      const rij = voet.insertRow();
+      const label = rij.insertCell();
+      label.textContent = naam;
+      label.colSpan = 7; // dit vakje is 7 kolommen breed
+  
+      for (const veld of velden) {
+        // Alleen de jaren die een waarde hebben
+        const getallen = metPe.map((r) => r[veld]).filter((w) => w !== null);
+        rij.insertCell().textContent = maakPe(getallen.length ? bereken(getallen) : null);
+      }
+    }
+  
+    // De rij "Nu": PE en Fwd PE aan de huidige koers
+    const nu = koers == null
+      ? { pe: null, fwdPe: null }
+      : huidigePe(koers, jaren, new Date().getFullYear());
+  
+    const nuRij = voet.insertRow();
+    const nuLabel = nuRij.insertCell();
+    nuLabel.textContent = "Nu";
+    nuLabel.colSpan = 7;
+  
+    for (const waarde of [nu.pe, nu.fwdPe]) {
+      const cel = nuRij.insertCell();
+      cel.textContent = maakPe(waarde);
+      cel.colSpan = 2; // onder PE Low + High, en onder Fwd PE Low + High
+    }
+    
     return tabel;
   }
 
@@ -482,7 +523,7 @@ details.append(bijgewerktTekst);
 
     if (!gegevens) return; // nog niets opgehaald, dus nog niet oordelen
 
-    details.append(maakJaartabel(gegevens.jaren || []));
+    details.append(maakJaartabel(gegevens.jaren || [], gegevens.laatste?.koers));
 
     if (laatste) {
         // Op welke winst rekenen we: dit jaar of volgend jaar?

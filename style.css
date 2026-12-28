@@ -63,5 +63,8 @@
 
       .jaartabel td.blauw  { background: #cfe2ff; } /* laag tegenover andere jaren */
       .jaartabel td.oranje { background: #ffd8a8; } /* hoog tegenover andere jaren */
+
+      .jaartabel tfoot { font-weight: bold; }
+      .jaartabel tfoot tr:first-child td { border-top: 2px solid #333; }
 }
 
