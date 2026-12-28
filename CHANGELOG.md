@@ -16,3 +16,9 @@
 
 - Fase 3 afgerond: cijfers hoogstens om de 7 dagen verversen, max 10 aandelen per dag
 - Fase 5: koers met datum, in- en uitklapbare rij, `!` met reden en jaar, filters Alle en `!`, "laatst bijgewerkt", link naar Yahoo Finance, knop "Check Altman Z" met GuruFocus-veld
+
+## 28/12/2026
+
+- Fase 6: multiples per aandeel, koop- en verkoopdoel, label KOOP en VERKOOP, notitie
+- Afstand tot een doel wordt nu berekend als deel van de koers
+- Filters "Geen !", Koop en Verkoop

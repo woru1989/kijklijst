@@ -1,10 +1,10 @@
 # STATUS
 
-*Laatst bijgewerkt: 27/12/2026*
+*Laatst bijgewerkt: 28/12/2026*
 
 ## Fase
 
-Bouwen. Fase 0 tot 5 zijn klaar. De filters Koop en Verkoop zijn verschoven naar fase 6.
+Bouwen. Fase 0 tot 6 zijn klaar.
 
 ## Klaar
 
@@ -20,6 +20,10 @@ Bouwen. Fase 0 tot 5 zijn klaar. De filters Koop en Verkoop zijn verschoven naar
 - Fase 0 klaar: repo op GitHub, StackBlitz gekoppeld via Repositories (beta), Vercel publiceert de repo automatisch, bereikbaar op laptop en gsm  
 - Fase 1 klaar: Firebase-project kijklijst, inloggen met één account (sign-up uit), Firestore in europe-west1 met regels die enkel mijn account toelaten  
 - Fase 2 klaar: ticker opzoeken via de serverfunctie api/zoek.js (beveiligd met het Firebase-token en TOEGESTANE\_UID), opslaan in de verzameling \`instellingen\` met de ISIN als documentnaam, lijst tonen en verwijderen
+- Fase 3 klaar: gegevens ophalen via api/gegevens.js, apart bewaard in `jaargegevens`, met status per onderdeel en een wachtrij
+- Fase 4 klaar: alle formules in berekeningen.js
+- Fase 5 klaar: lijst op de telefoon met uitklapbare rijen, `!` met reden, Yahoo Finance en Altman Z
+- Fase 6 klaar: multiples en EPS-jaar (dit of volgend jaar) per aandeel, koop- en verkoopdoel met afstand, label KOOP of VERKOOP, notitie, filters Alle, `!`, Geen `!`, Koop en Verkoop
 
 ## Nog te doen
 
@@ -45,7 +49,7 @@ Bouwen. Fase 0 tot 5 zijn klaar. De filters Koop en Verkoop zijn verschoven naar
 
 ## Volgende stap
 
-Fase 6: mijn multiple per aandeel, koop- en verkoopdoel, afstand tot beide, label KOOP of VERKOOP, notitie, en de filters Koop en Verkoop.
+Fase 7: het laptopscherm, een tabel met kolommen en een opengeklapte rij met jaartabel, kleuren en samenvattende rijen.
 
 Later bekijken:
 - De `!`-regel lijkt streng met de huidige gegevens.

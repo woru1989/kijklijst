@@ -1,6 +1,6 @@
 # ONTWERP
 
-*Laatst bijgewerkt: 04/12/2026*
+*Laatst bijgewerkt: 28/12/2026*
 
 Voorbeeldschermen (verzonnen data): https://claude.ai/artifact/9jrjzmUQJd44BerP7m5rgR
 
@@ -23,7 +23,8 @@ $135,20     Koop $140,00 (−3,4%)    Verkoop $190,00 (−28,8%)
 - `↗` naast de ticker opent Yahoo Finance. Een tik op de rest van de rij klapt hem open.
 - `!` verschijnt als omzet en winst niet in stijgende lijn zijn.
 - KOOP of VERKOOP verschijnt als de koers een doel bereikt.
-- Bovenaan filterknoppen: Alle, Koop, Verkoop, `!`.
+- Bovenaan filterknoppen: Alle, `!`, Geen `!`, Koop, Verkoop.
+- Per aandeel kies ik of de doelen rekenen op de winst van dit jaar of volgend jaar (standaard volgend jaar).
 
 Opengeklapt: notitie, koop- en verkoopdoel met hun multiple, de reden van het `!` (met het jaar dat de regel breekt), de knop "Check Altman Z" en "laatst bijgewerkt". De jaartabel staat op de telefoon achter een extra tik.
 
