@@ -189,6 +189,8 @@ const knoppen = {
     alle: document.getElementById("filter-alle"),
     zwak: document.getElementById("filter-zwak"),
     goed: document.getElementById("filter-goed"),
+    koop: document.getElementById("filter-koop"),
+    verkoop: document.getElementById("filter-verkoop"),
   };
   let filter = "alle"; // welk filter staat aan?
   
@@ -416,8 +418,12 @@ details.append(bijgewerktTekst);
               labels.push("VERKOOP");
             }
             if (labels.length > 0) {
-              labelTekst.textContent = " [" + labels.join(" ") + "]";
-            }
+                labelTekst.textContent = " [" + labels.join(" ") + "]";
+              }
+              // Onthouden voor de filters
+              if (labels.includes("KOOP")) regel.dataset.koop = "ja";
+              if (labels.includes("VERKOOP")) regel.dataset.verkoop = "ja";
+              pasFilterToe();
           }
       }
 
