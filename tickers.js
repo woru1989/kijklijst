@@ -2,7 +2,7 @@ import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { zwakkeJaren } from "./berekeningen.js";
+import { zwakkeJaren, doelprijs, afstandTotDoel } from "./berekeningen.js";
 
 const auth = getAuth(app);
 
@@ -18,6 +18,17 @@ let gevonden = null; // het laatst gevonden bedrijf onthouden
 function leesGetal(veld) {
     const tekst = veld.value.trim().replace(",", "."); // 22,5 wordt 22.5
     return tekst === "" ? null : Number(tekst);
+  }
+
+// Bv. "Koop 140.00 (+3.4%)"
+function doelRegel(naam, multiple, eps, koers) {
+    if (multiple == null) return naam + " –"; // nog geen multiple ingesteld
+    if (eps == null || eps <= 0) return naam + " – (geen positieve winst)";
+  
+    const doel = doelprijs(multiple, eps);
+    const procent = afstandTotDoel(koers, doel) * 100; // 0.034 wordt 3.4
+    const teken = procent > 0 ? "+" : "";
+    return naam + " " + doel.toFixed(2) + " (" + teken + procent.toFixed(1) + "%)";
   }
 
 const bezig = new Set(); // aandelen die nu worden opgehaald
@@ -224,6 +235,9 @@ onAuthStateChanged(auth, (gebruiker) => {
         const koersTekst = document.createElement("div");
         kop.append(tickerTekst, naamTekst, koersTekst);
 
+        const doelTekst = document.createElement("div");
+kop.append(doelTekst);
+
         // Het uitroepteken naast de ticker, leeg zolang er niets te melden is
 const signaal = document.createElement("strong");
 tickerTekst.after(signaal);
@@ -350,6 +364,18 @@ details.append(bijgewerktTekst);
       : "nog geen koers";
 
     if (!gegevens) return; // nog niets opgehaald, dus nog niet oordelen
+
+    if (laatste) {
+        // Op welke winst rekenen we: dit jaar of volgend jaar?
+        const ditJaar = new Date().getFullYear();
+        const doelJaar = aandeel.epsBasis === "huidig" ? ditJaar : ditJaar + 1;
+        const eps = (gegevens.jaren || []).find((j) => j.jaar === doelJaar)?.eps;
+      
+        doelTekst.textContent =
+          doelRegel("Koop", aandeel.koopMultiple, eps, laatste.koers) +
+          " · " +
+          doelRegel("Verkoop", aandeel.verkoopMultiple, eps, laatste.koers);
+      }
 
     const redenen = zwakkeJaren(gegevens.jaren || [], new Date().getFullYear());
     if (redenen.length === 0) return;

@@ -22,6 +22,7 @@ Elke fase levert iets op dat werkt en dat je zelf kunt testen. Binnen een fase w
 
 - Melding op de telefoon als een koers een doel bereikt (zie PRODUCT.md).
 - Datum van de volgende kwartaalcijfers, eerst de kalendertest uit DATA.md (test 5).
+- Filter "zonder !": toont alleen aandelen zonder uitroepteken. Aandachtspunt: een aandeel waarvan nog niets is opgehaald, is nog niet beoordeeld en mag daar niet als goedgekeurd verschijnen.
 
 ## Nog open
 
