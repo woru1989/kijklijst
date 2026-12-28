@@ -76,6 +76,9 @@ function groei(nu, vorig) {
       toon(j.laag, (w) => w.toFixed(2)),
       toon(j.hoog, (w) => w.toFixed(2)),
     ];
+    for (const waarde of waarden) {
+        rij.insertCell().textContent = waarde;
+      }
     for (const veld of ["peLaag", "peHoog", "fwdPeLaag", "fwdPeHoog"]) {
         const cel = rij.insertCell();
         cel.textContent = toon(j[veld], (w) => w.toFixed(1));
