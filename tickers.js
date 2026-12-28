@@ -184,29 +184,33 @@ let stopLuisteren = null;
 
 const openRijen = new Set(); // ISIN's van de rijen die openstaan
 
-const alleKnop = document.getElementById("filter-alle");
-const zwakKnop = document.getElementById("filter-zwak");
-let filterZwak = false; // staat het "!"-filter aan?
-
-// Verbergt de rijen die niet bij het filter horen
-function pasFilterToe() {
-  for (const rij of lijstElement.children) {
-    rij.hidden = filterZwak && rij.dataset.zwak !== "ja";
+// Elke filternaam met zijn knop
+const knoppen = {
+    alle: document.getElementById("filter-alle"),
+    zwak: document.getElementById("filter-zwak"),
+    goed: document.getElementById("filter-goed"),
+  };
+  let filter = "alle"; // welk filter staat aan?
+  
+  // Verbergt de rijen die niet bij het filter horen
+  function pasFilterToe() {
+    for (const rij of lijstElement.children) {
+      // rij.dataset[filter] is bv. rij.dataset.zwak
+      rij.hidden = filter !== "alle" && rij.dataset[filter] !== "ja";
+    }
+    // De gekozen knop is niet aanklikbaar, zo zie je welk filter aanstaat
+    for (const [naam, knop] of Object.entries(knoppen)) {
+      knop.disabled = naam === filter;
+    }
   }
-  // De gekozen knop is niet aanklikbaar, zo zie je welk filter aanstaat
-  alleKnop.disabled = !filterZwak;
-  zwakKnop.disabled = filterZwak;
-}
-
-alleKnop.addEventListener("click", () => {
-  filterZwak = false;
-  pasFilterToe();
-});
-
-zwakKnop.addEventListener("click", () => {
-  filterZwak = true;
-  pasFilterToe();
-});
+  
+  // Elke knop zet zijn eigen filter aan
+  for (const [naam, knop] of Object.entries(knoppen)) {
+    knop.addEventListener("click", () => {
+      filter = naam;
+      pasFilterToe();
+    });
+  }
 
 onAuthStateChanged(auth, (gebruiker) => {
   // Bij uitloggen: niet meer luisteren en de lijst leegmaken
@@ -418,8 +422,11 @@ details.append(bijgewerktTekst);
       }
 
     const redenen = zwakkeJaren(gegevens.jaren || [], new Date().getFullYear());
-    if (redenen.length === 0) return;
-
+    if (redenen.length === 0) {
+        regel.dataset.goed = "ja"; // beoordeeld en in orde
+        pasFilterToe();
+        return;
+      }
     signaal.textContent = " !";
     regel.dataset.zwak = "ja";
     pasFilterToe();    for (const reden of redenen) {
