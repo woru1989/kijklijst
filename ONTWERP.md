@@ -60,7 +60,8 @@ De lijst moet meteen openen. In het oude project duurde dat lang.
 
 | Grootheid | Formule |
 | :---- | :---- |
-| Afstand tot een doel | (koers − doel) / doel |
+| Afstand tot koopdoel | (koers − koopdoel) / koers |
+| Afstand tot verkoopdoel | (verkoopdoel − koers) / koers |
 | Doelprijs | multiple × EPS (huidig of volgend jaar) |
 | PE Low / PE High | laag / hoog van dat jaar, gedeeld door de EPS van dat jaar |
 | Fwd PE Low / High | laag / hoog van dat jaar, gedeeld door de EPS van het volgende jaar |

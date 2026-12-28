@@ -237,6 +237,10 @@ onAuthStateChanged(auth, (gebruiker) => {
         const doelTekst = document.createElement("div");
 kop.append(doelTekst);
 
+// Label KOOP of VERKOOP, leeg zolang geen doel bereikt is
+const labelTekst = document.createElement("strong");
+signaal.after(labelTekst);
+
         // Het uitroepteken naast de ticker, leeg zolang er niets te melden is
 const signaal = document.createElement("strong");
 tickerTekst.after(signaal);
@@ -374,6 +378,19 @@ details.append(bijgewerktTekst);
           doelRegel("Koop", aandeel.koopMultiple, eps, laatste.koers) +
           " · " +
           doelRegel("Verkoop", aandeel.verkoopMultiple, eps, laatste.koers);
+
+          if (eps > 0) { // zonder positieve winst is er geen doel
+            const labels = [];
+            if (aandeel.koopMultiple != null && laatste.koers <= doelprijs(aandeel.koopMultiple, eps)) {
+              labels.push("KOOP");
+            }
+            if (aandeel.verkoopMultiple != null && laatste.koers >= doelprijs(aandeel.verkoopMultiple, eps)) {
+              labels.push("VERKOOP");
+            }
+            if (labels.length > 0) {
+              labelTekst.textContent = " [" + labels.join(" ") + "]";
+            }
+          }
       }
 
     const redenen = zwakkeJaren(gegevens.jaren || [], new Date().getFullYear());
