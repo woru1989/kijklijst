@@ -1,3 +1,6 @@
+  /* Op een smal scherm zijn er geen kolommen, dus ook geen titels */
+  #kolomtitels { display: none; }
+
 /* Deze regels gelden alleen als het venster minstens 800 pixels breed is */
 @media (min-width: 800px) {
     #lijst {
@@ -37,5 +40,3 @@
     .signaal   { grid-column: 6; grid-row: 1; }
   }
 
-  /* Op een smal scherm zijn er geen kolommen, dus ook geen titels */
-#kolomtitels { display: none; }
