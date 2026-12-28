@@ -30,6 +30,41 @@ function doelRegel(naam, multiple, eps, koers) {
     return naam + " " + doel.toFixed(2) + " (" + procent.toFixed(1) + "%)";
 }
 
+// Toont een streepje als er geen waarde is
+function toon(waarde, maakTekst) {
+    return waarde == null ? "–" : maakTekst(waarde);
+  }
+  
+  // Bouwt de tabel met één rij per jaar
+  function maakJaartabel(jaren) {
+    const tabel = document.createElement("table");
+    tabel.className = "jaartabel";
+  
+    // thead = de bovenste rij met titels
+    const titelRij = tabel.createTHead().insertRow();
+    for (const titel of ["Jaar", "Omzet (mln)", "Winst/aandeel", "Laag", "Hoog"]) {
+      const cel = document.createElement("th");
+      cel.textContent = titel;
+      titelRij.append(cel);
+    }
+  
+    const romp = tabel.createTBody();
+    for (const j of jaren) {
+      const rij = romp.insertRow(); // nieuwe rij
+      const waarden = [
+        j.jaar + (j.schatting ? "e" : ""), // e = verwachting
+        toon(j.omzet, (w) => Math.round(w / 1000000).toLocaleString("nl-BE")),
+        toon(j.eps, (w) => w.toFixed(2)),
+        toon(j.laag, (w) => w.toFixed(2)),
+        toon(j.hoog, (w) => w.toFixed(2)),
+      ];
+      for (const waarde of waarden) {
+        rij.insertCell().textContent = waarde; // nieuw vakje in de rij
+      }
+    }
+    return tabel;
+  }
+
 const bezig = new Set(); // aandelen die nu worden opgehaald
 
 // Legt de nieuwe jaren over de oude, alleen voor de onderdelen die gelukt zijn
@@ -421,6 +456,8 @@ details.append(bijgewerktTekst);
       : "nog geen koers";
 
     if (!gegevens) return; // nog niets opgehaald, dus nog niet oordelen
+
+    details.append(maakJaartabel(gegevens.jaren || []));
 
     if (laatste) {
         // Op welke winst rekenen we: dit jaar of volgend jaar?
