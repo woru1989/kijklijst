@@ -264,6 +264,28 @@ tickerTekst.after(yahooLink);
         const redenTekst = document.createElement("div");
 details.append(redenTekst);
 
+// Notitie: een tekstvak met meerdere regels
+const notitieVeld = document.createElement("textarea");
+notitieVeld.placeholder = "Notitie";
+notitieVeld.rows = 3;
+notitieVeld.value = aandeel.notitie || "";
+
+const notitieKnop = document.createElement("button");
+notitieKnop.type = "button";
+notitieKnop.textContent = "Bewaar notitie";
+notitieKnop.addEventListener("click", async () => {
+  try {
+    await updateDoc(document_.ref, { notitie: notitieVeld.value.trim() });
+  } catch (fout) {
+    console.error(fout);
+    alert("Bewaren mislukt.");
+  }
+});
+
+const notitieBlok = document.createElement("div");
+notitieBlok.append(notitieVeld, notitieKnop);
+details.append(notitieBlok);
+
 // Mijn multiples
 const koopVeld = document.createElement("input");
 koopVeld.placeholder = "Koopmultiple";
