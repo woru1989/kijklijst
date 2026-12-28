@@ -14,6 +14,12 @@ const db = getFirestore(app);
 const toevoegKnop = document.getElementById("toevoegen");
 let gevonden = null; // het laatst gevonden bedrijf onthouden
 
+// Maakt van de tekst in een veld een getal. Leeg veld = null (geen multiple)
+function leesGetal(veld) {
+    const tekst = veld.value.trim().replace(",", "."); // 22,5 wordt 22.5
+    return tekst === "" ? null : Number(tekst);
+  }
+
 const bezig = new Set(); // aandelen die nu worden opgehaald
 
 // Legt de nieuwe jaren over de oude, alleen voor de onderdelen die gelukt zijn
@@ -238,6 +244,55 @@ tickerTekst.after(yahooLink);
 
         const redenTekst = document.createElement("div");
 details.append(redenTekst);
+
+// Mijn multiples
+const koopVeld = document.createElement("input");
+koopVeld.placeholder = "Koopmultiple";
+koopVeld.inputMode = "decimal"; // cijfertoetsenbord op de gsm
+koopVeld.value = aandeel.koopMultiple ?? "";
+
+const verkoopVeld = document.createElement("input");
+verkoopVeld.placeholder = "Verkoopmultiple";
+verkoopVeld.inputMode = "decimal";
+verkoopVeld.value = aandeel.verkoopMultiple ?? "";
+
+// Keuzelijst: op welke winst rekenen de doelen?
+const basisKeuze = document.createElement("select");
+basisKeuze.append(
+  new Option("Winst volgend jaar", "volgend"),
+  new Option("Winst dit jaar", "huidig")
+);
+basisKeuze.value = aandeel.epsBasis || "volgend";
+
+const doelKnop = document.createElement("button");
+doelKnop.type = "button";
+doelKnop.textContent = "Bewaar multiples";
+doelKnop.addEventListener("click", async () => {
+  const koop = leesGetal(koopVeld);
+  const verkoop = leesGetal(verkoopVeld);
+
+  // Alleen leeg of een getal boven 0 is geldig
+  const geldig = (getal) => getal === null || getal > 0;
+  if (!geldig(koop) || !geldig(verkoop)) {
+    alert("Vul een getal boven 0 in, of laat het veld leeg.");
+    return;
+  }
+
+  try {
+    await updateDoc(document_.ref, {
+      koopMultiple: koop,
+      verkoopMultiple: verkoop,
+      epsBasis: basisKeuze.value,
+    });
+  } catch (fout) {
+    console.error(fout);
+    alert("Bewaren mislukt.");
+  }
+});
+
+const doelBlok = document.createElement("div");
+doelBlok.append(koopVeld, verkoopVeld, basisKeuze, doelKnop);
+details.append(doelBlok);
 
 // Optionele GuruFocus-code, bij de instellingen van het aandeel
 const codeVeld = document.createElement("input");
