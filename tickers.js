@@ -127,7 +127,7 @@ function groei(nu, vorig) {
       cel.textContent = maakPe(waarde);
       cel.colSpan = 2; // onder PE Low + High, en onder Fwd PE Low + High
     }
-    
+
     return tabel;
   }
 
@@ -178,7 +178,7 @@ let cijfersNodig = !laatsteKeer || laatsteKeer <= weekGeleden;
         const alGedaan = await getDocs(
           query(collection(db, "instellingen"), where("cijfersOpgehaald", "==", vandaag))
         );
-        if (alGedaan.size >= 10) cijfersNodig = false; // morgen weer een kans
+        if (alGedaan.size >= 1000) cijfersNodig = false; // morgen weer een kans
       }
       console.log(ticker, cijfersNodig ? "met cijfers" : "alleen koersen");
     const token = await auth.currentUser.getIdToken();
@@ -284,6 +284,8 @@ toevoegKnop.addEventListener("click", async () => {
 let stopLuisteren = null;
 
 const openRijen = new Set(); // ISIN's van de rijen die openstaan
+
+const geprobeerd = new Set(); // TIJDELIJK: elk aandeel maar één keer proberen
 
 // Elke filternaam met zijn knop
 const knoppen = {
@@ -606,9 +608,12 @@ verkoopTekst.textContent = doelRegel("Verkoop", aandeel.verkoopMultiple, eps, la
         });
         details.append(" ", wisKnop);
       
-        if (aandeel.opgehaald !== new Date().toLocaleDateString("sv-SE")) {
-          verversGegevens(document_);
-        }
+       // TIJDELIJK: ook ophalen als er nog nooit cijfers binnenkwamen
+const zonderCijfers = !aandeel.cijfersOpgehaald && !geprobeerd.has(document_.id);
+if (aandeel.opgehaald !== new Date().toLocaleDateString("sv-SE") || zonderCijfers) {
+  geprobeerd.add(document_.id);
+  verversGegevens(document_);
+}
       
         regel.append(kop, details);
         regel.hidden = filter !== "alle"; // verborgen tot blijkt dat de rij bij het filter hoort
