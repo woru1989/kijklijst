@@ -478,8 +478,8 @@ details.append(bijgewerktTekst);
         }
       
         regel.append(kop, details);
-        regel.hidden = filterZwak; // blijft verborgen tot blijkt dat er een "!" is
-        lijstElement.appendChild(regel);
+        regel.hidden = filter !== "alle"; // verborgen tot blijkt dat de rij bij het filter hoort
+                lijstElement.appendChild(regel);
       });
 
   }, (fout) => {
