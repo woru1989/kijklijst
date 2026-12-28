@@ -1,0 +1,31 @@
+/* Deze regels gelden alleen als het venster minstens 800 pixels breed is */
+@media (min-width: 800px) {
+    #lijst {
+      list-style: none;   /* geen bolletjes */
+      padding: 0;
+    }
+  
+    #lijst li {
+      border-bottom: 1px solid #ccc; /* lijntje tussen de rijen */
+      padding: 8px 0;
+    }
+  
+    /* grid = een raster. Zes kolommen; fr betekent "een deel van de breedte" */
+    .kop {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1.5fr 1.5fr 1.5fr 1fr;
+      gap: 12px;
+    }
+  
+    /* Het doosje rond koop en verkoop "verdwijnt", zodat beide een eigen kolom krijgen */
+    .doelen { display: contents; }
+    .scheiding { display: none; }
+  
+    /* Welk doosje komt in welke kolom, allemaal op de eerste rij */
+    .ticker    { grid-column: 1; grid-row: 1; }
+    .naam      { grid-column: 2; grid-row: 1; }
+    .koers     { grid-column: 3; grid-row: 1; }
+    .koop      { grid-column: 4; grid-row: 1; }
+    .verkoop   { grid-column: 5; grid-row: 1; }
+    .signaal   { grid-column: 6; grid-row: 1; }
+  }
