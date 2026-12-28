@@ -10,12 +10,19 @@
       padding: 8px 0;
     }
   
-    /* grid = een raster. Zes kolommen; fr betekent "een deel van de breedte" */
-    .kop {
-      display: grid;
-      grid-template-columns: 1fr 2fr 1.5fr 1.5fr 1.5fr 1fr;
-      gap: 12px;
-    }
+     /* De titels en elke rij gebruiken hetzelfde raster, zodat alles recht onder elkaar staat */
+  #kolomtitels,
+  .kop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #kolomtitels {
+    font-weight: bold;
+    border-bottom: 2px solid #333;
+    padding-bottom: 4px;
+  }
   
     /* Het doosje rond koop en verkoop "verdwijnt", zodat beide een eigen kolom krijgen */
     .doelen { display: contents; }
@@ -29,3 +36,6 @@
     .verkoop   { grid-column: 5; grid-row: 1; }
     .signaal   { grid-column: 6; grid-row: 1; }
   }
+
+  /* Op een smal scherm zijn er geen kolommen, dus ook geen titels */
+#kolomtitels { display: none; }
