@@ -68,8 +68,8 @@ function groei(nu, vorig) {
 
     const waarden = [
       j.jaar + (j.schatting ? "e" : "") + (zwak.has(j.jaar) ? " !" : ""),
-      toon(j.omzet, (w) => Math.round(w / 1000000).toLocaleString("nl-BE")),
-      groei(j.omzet, vorig?.omzet), // ?. = alleen als vorig bestaat
+      toon(j.omzet, (w) => Math.round(w).toLocaleString("nl-BE")), // al in miljoenen
+            groei(j.omzet, vorig?.omzet), // ?. = alleen als vorig bestaat
       toon(j.eps, (w) => w.toFixed(2)),
       groei(j.eps, vorig?.eps),
       toon(j.laag, (w) => w.toFixed(2)),
