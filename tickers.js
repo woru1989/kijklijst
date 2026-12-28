@@ -26,10 +26,9 @@ function doelRegel(naam, multiple, eps, koers) {
     if (eps == null || eps <= 0) return naam + " – (geen positieve winst)";
   
     const doel = doelprijs(multiple, eps);
-    const procent = afstandTotDoel(koers, doel) * 100; // 0.034 wordt 3.4
-    const teken = procent > 0 ? "+" : "";
-    return naam + " " + doel.toFixed(2) + " (" + teken + procent.toFixed(1) + "%)";
-  }
+    const procent = afstandTotDoel(koers, doel, naam) * 100;
+    return naam + " " + doel.toFixed(2) + " (" + procent.toFixed(1) + "%)";
+}
 
 const bezig = new Set(); // aandelen die nu worden opgehaald
 

@@ -1,8 +1,10 @@
 // Alle formules uit ONTWERP.md op één plek
 
-// Uitkomst als breuk: -0.034 betekent 3,4% onder het doel
-export function afstandTotDoel(koers, doel) {
-    return (koers - doel) / doel;
+// Hoeveel de koers nog moet bewegen tot het doel, als deel van de koers
+// Positief = nog niet bereikt, 0 of negatief = bereikt
+export function afstandTotDoel(koers, doel, soort) {
+    const verschil = soort === "Koop" ? koers - doel : doel - koers;
+    return verschil / koers;
   }
   
   export function doelprijs(multiple, eps) {
