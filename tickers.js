@@ -2,7 +2,7 @@ import { app } from "./firebase-config.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { zwakkeJaren, doelprijs, afstandTotDoel } from "./berekeningen.js";
+import { zwakkeJaren, doelprijs, afstandTotDoel, peTabel, peKleur } from "./berekeningen.js";
 
 const auth = getAuth(app);
 
@@ -49,8 +49,8 @@ function groei(nu, vorig) {
   
     // thead = de bovenste rij met titels
     const titelRij = tabel.createTHead().insertRow();
-    for (const titel of ["Jaar", "Omzet (mln)", "Groei", "Winst/aandeel", "Groei", "Laag", "Hoog"]) {
-              const cel = document.createElement("th");
+    for (const titel of ["Jaar", "Omzet (mln)", "Groei", "Winst/aandeel", "Groei", "Laag", "Hoog", "PE Low", "PE High", "Fwd PE Low", "Fwd PE High"]) {
+      const cel = document.createElement("th");
       cel.textContent = titel;
       titelRij.append(cel);
     }
@@ -60,8 +60,9 @@ function groei(nu, vorig) {
   const zwak = new Set(redenen.map((r) => r.jaar));
 
   const romp = tabel.createTBody();
-  for (const j of jaren) {
-    const vorig = jaren.find((v) => v.jaar === j.jaar - 1); // bestaat niet altijd
+  const metPe = peTabel(jaren); // dezelfde jaren, aangevuld met de vier PE-waarden
+  for (const j of metPe) {
+        const vorig = jaren.find((v) => v.jaar === j.jaar - 1); // bestaat niet altijd
     const rij = romp.insertRow();
     if (j.schatting) rij.classList.add("schatting");
     if (zwak.has(j.jaar)) rij.classList.add("breekt");
@@ -75,9 +76,13 @@ function groei(nu, vorig) {
       toon(j.laag, (w) => w.toFixed(2)),
       toon(j.hoog, (w) => w.toFixed(2)),
     ];
-    for (const waarde of waarden) {
-      rij.insertCell().textContent = waarde;
-    }
+    for (const veld of ["peLaag", "peHoog", "fwdPeLaag", "fwdPeHoog"]) {
+        const cel = rij.insertCell();
+        cel.textContent = toon(j[veld], (w) => w.toFixed(1));
+        // Vergelijk met alle jaren in dezelfde kolom
+        const kleur = peKleur(j[veld], metPe.map((r) => r[veld]));
+        if (kleur) cel.classList.add(kleur);
+      }
   }
     return tabel;
   }
