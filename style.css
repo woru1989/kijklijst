@@ -2,6 +2,7 @@
   #kolomtitels { display: none; }
 
   .jaartabel { display: none; }
+  .bandgrafiek { display: none; }
 
 /* Deze regels gelden alleen als het venster minstens 800 pixels breed is */
 @media (min-width: 800px) {
@@ -66,5 +67,13 @@
 
       .jaartabel tfoot { font-weight: bold; }
       .jaartabel tfoot tr:first-child td { border-top: 2px solid #333; }
+
+      .bandgrafiek {
+        display: block;
+        width: 100%;
+        max-width: 800px;
+        margin-top: 16px;
+        font-size: 12px;
+      }
 }
 

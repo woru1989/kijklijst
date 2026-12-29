@@ -3,6 +3,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot }
   from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { zwakkeJaren, doelprijs, afstandTotDoel, peTabel, peKleur, mediaan, huidigePe } from "./berekeningen.js";
+import { maakBandgrafiek } from "./grafiek.js";
 
 const auth = getAuth(app);
 
@@ -526,6 +527,7 @@ details.append(bijgewerktTekst);
     if (!gegevens) return; // nog niets opgehaald, dus nog niet oordelen
 
     details.append(maakJaartabel(gegevens.jaren || [], gegevens.laatste?.koers));
+    details.append(maakBandgrafiek(peTabel(gegevens.jaren || [])));
 
     if (laatste) {
         // Op welke winst rekenen we: dit jaar of volgend jaar?
