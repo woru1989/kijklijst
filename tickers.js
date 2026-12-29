@@ -178,8 +178,8 @@ let cijfersNodig = !laatsteKeer || laatsteKeer <= weekGeleden;
         const alGedaan = await getDocs(
           query(collection(db, "instellingen"), where("cijfersOpgehaald", "==", vandaag))
         );
-        if (alGedaan.size >= 1000) cijfersNodig = false; // morgen weer een kans
-      }
+        if (alGedaan.size >= 10) cijfersNodig = false; // morgen weer een kans
+          }
       console.log(ticker, cijfersNodig ? "met cijfers" : "alleen koersen");
     const token = await auth.currentUser.getIdToken();
     const extra = cijfersNodig ? "" : "&cijfers=nee";
