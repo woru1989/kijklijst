@@ -3,6 +3,7 @@
 
   .jaartabel { display: none; }
   .bandgrafiek { display: none; }
+  .periode { display: none; }
 
 /* Deze regels gelden alleen als het venster minstens 800 pixels breed is */
 @media (min-width: 800px) {
@@ -75,5 +76,7 @@
         margin-top: 16px;
         font-size: 12px;
       }
+
+      .periode { display: flex; gap: 8px; margin-top: 12px; }
 }
 

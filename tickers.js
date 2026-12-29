@@ -44,7 +44,7 @@ function groei(nu, vorig) {
   }
   
   // Bouwt de tabel met één rij per jaar
-  function maakJaartabel(jaren, koers) {
+  function maakJaartabel(jaren, koers, aantal) {
         const tabel = document.createElement("table");
     tabel.className = "jaartabel";
   
@@ -61,7 +61,8 @@ function groei(nu, vorig) {
   const zwak = new Set(redenen.map((r) => r.jaar));
 
   const romp = tabel.createTBody();
-  const metPe = peTabel(jaren); // dezelfde jaren, aangevuld met de vier PE-waarden
+  const metPe = kiesPeriode(peTabel(jaren), aantal);
+  
   for (const j of metPe) {
         const vorig = jaren.find((v) => v.jaar === j.jaar - 1); // bestaat niet altijd
     const rij = romp.insertRow();
@@ -130,6 +131,47 @@ function groei(nu, vorig) {
     }
 
     return tabel;
+  }
+
+  const periodes = new Map(); // per ISIN het gekozen aantal jaren
+
+  // Houdt enkel de laatste jaren over (verwachtingsjaren blijven altijd)
+  function kiesPeriode(tabel, aantal) {
+    const ditJaar = new Date().getFullYear();
+    return tabel.filter((j) => j.jaar >= ditJaar - aantal);
+  }
+  
+  // Knoppen, jaartabel en grafiek samen in één blok
+  function maakVerdieping(isin, jaren, koers) {
+    const blok = document.createElement("div");
+  
+    function teken() {
+      const aantal = periodes.get(isin) ?? 10; // nog niets gekozen = 10
+      blok.textContent = ""; // leegmaken en opnieuw opbouwen
+  
+      const keuze = document.createElement("div");
+      keuze.className = "periode";
+      // Infinity = oneindig, dus geen enkel jaar valt weg
+      for (const [naam, waarde] of [["5 jaar", 5], ["10 jaar", 10], ["15 jaar", 15], ["Alles", Infinity]]) {
+        const knop = document.createElement("button");
+        knop.type = "button";
+        knop.textContent = naam;
+        knop.disabled = waarde === aantal; // zo zie je wat aanstaat
+        knop.addEventListener("click", () => {
+          periodes.set(isin, waarde);
+          teken();
+        });
+        keuze.append(knop);
+      }
+  
+      blok.append(
+        keuze,
+        details.append(maakVerdieping(document_.id, gegevens.jaren || [], gegevens.laatste?.koers));
+      );
+    }
+  
+    teken();
+    return blok;
   }
 
 const bezig = new Set(); // aandelen die nu worden opgehaald
